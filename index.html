@@ -1,0 +1,1114 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>SEZIM Pop</title>
+<meta name="theme-color" content="#FFF7EA">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#F3F5FB; --surface:#FFFFFF; --surface-2:#F7F8FD; --ink:#2A2C45; --muted:#6C6F92; --line:#E3E6F2;
+  --accent:#6E5FD6; --accent-soft:#EAE6FF; --accent-ink:#FFFFFF;
+  --sky:#D6EBFA; --lilac:#ECE7FF; --mint:#D3F0DE; --peach:#FDEAD8; --rose:#FADFEA; --teal:#DDF2F0;
+  --ok:#2F9E6A; --warn:#C27A12; --bad:#C9474A; --ok-soft:#DFF5EA; --warn-soft:#FBEFD9; --bad-soft:#FBE2E2;
+  --chip-ink:#2A2C45; --on-pastel:#2A2C45;
+  --shadow:0 8px 24px rgba(70,64,140,.08), 0 1px 3px rgba(70,64,140,.06);
+  --shadow-lg:0 18px 40px rgba(70,64,140,.16);
+  --r:22px; --r-sm:14px;
+  --display:"Comfortaa", "Nunito", system-ui, sans-serif;
+  --body:"Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark; --chip-ink:#ECEBFF;
+    --bg:#14152A; --surface:#1E2040; --surface-2:#191B36; --ink:#ECEBFF; --muted:#A3A5CC; --line:#2E3158;
+    --accent:#A99CFF; --accent-soft:#2D2A5C; --accent-ink:#17162E;
+    --sky:#1F3552; --lilac:#2B2955; --mint:#1D3C33; --peach:#41322A; --rose:#432A3B; --teal:#1B3A3B;
+    --ok:#6FD3A0; --warn:#F0B65A; --bad:#F08A8C; --ok-soft:#1C3A2D; --warn-soft:#3E3220; --bad-soft:#442628;
+    --shadow:0 8px 24px rgba(0,0,0,.28); --shadow-lg:0 18px 40px rgba(0,0,0,.45);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark; --chip-ink:#ECEBFF;
+  --bg:#14152A; --surface:#1E2040; --surface-2:#191B36; --ink:#ECEBFF; --muted:#A3A5CC; --line:#2E3158;
+  --accent:#A99CFF; --accent-soft:#2D2A5C; --accent-ink:#17162E;
+  --sky:#1F3552; --lilac:#2B2955; --mint:#1D3C33; --peach:#41322A; --rose:#432A3B; --teal:#1B3A3B;
+  --ok:#6FD3A0; --warn:#F0B65A; --bad:#F08A8C; --ok-soft:#1C3A2D; --warn-soft:#3E3220; --bad-soft:#442628;
+  --shadow:0 8px 24px rgba(0,0,0,.28); --shadow-lg:0 18px 40px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body.big-text{font-size:17px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:10px}
+h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+
+/* phone frame */
+#app{max-width:440px;margin:0 auto;height:100%;position:relative;background:var(--bg);display:flex;flex-direction:column}
+@media (min-width:600px){
+  body{padding-block:24px}
+  #app{min-height:calc(100% - 0px);border-radius:34px;box-shadow:var(--shadow-lg);overflow:hidden;border:1px solid var(--line);height:860px;max-height:calc(100vh - 48px)}
+  #app .scroll{overflow-y:auto}
+}
+.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.screen{padding:18px 18px 28px;display:flex;flex-direction:column;gap:18px}
+.enter{animation:enter .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes enter{from{opacity:.0;transform:translateY(10px)}to{opacity:1;transform:none}}
+body.calm-motion *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+@media (prefers-reduced-motion: reduce){.enter{animation:none}}
+
+/* top bar */
+.topbar{display:flex;align-items:center;gap:12px}
+.topbar h1{font-size:20px;flex:1}
+.iconbtn[disabled]{opacity:.35;pointer-events:none}
+.iconbtn{width:42px;height:42px;border-radius:14px;background:var(--surface);box-shadow:var(--shadow);display:grid;place-items:center;font-size:18px;flex:none}
+.logo{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:.06em;color:var(--ink)}
+.logo svg{flex:none}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--lilac);display:grid;place-items:center;font-size:22px;overflow:hidden;flex:none;box-shadow:var(--shadow)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+
+/* cards */
+.card{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);padding:18px}
+.card.flat{box-shadow:none;border:1px solid var(--line)}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.label{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.stack{display:flex;flex-direction:column;gap:12px}
+.stack-sm{display:flex;flex-direction:column;gap:6px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:16px;font-weight:800;font-size:15px;transition:transform .15s, box-shadow .15s, background .15s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 20px color-mix(in srgb, var(--accent) 35%, transparent)}
+.btn-soft{background:var(--accent-soft);color:var(--accent)}
+.btn-ghost{background:transparent;color:var(--accent)}
+.btn-line{background:var(--surface);border:1.5px solid var(--line)}
+.btn-danger{background:var(--bad-soft);color:var(--bad)}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.link{color:var(--accent);font-weight:700;text-decoration:none}
+
+/* forms */
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-weight:700;font-size:14px}
+.input,select.input,textarea.input{width:100%;border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:13px 14px;outline:none;transition:border-color .15s}
+.input:focus{border-color:var(--accent)}
+textarea.input{min-height:96px;resize:vertical}
+.err{color:var(--bad);font-size:13px;font-weight:700;min-height:0}
+.field.has-err .input{border-color:var(--bad)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4}
+.check input{width:20px;height:20px;accent-color:var(--accent);flex:none;margin-top:1px}
+.seg{display:flex;background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:4px;gap:4px}
+.seg button{flex:1;min-height:40px;border-radius:12px;font-weight:800;color:var(--muted)}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+
+/* emotions */
+.emo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.emo{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 2px 8px;border-radius:18px;background:var(--surface-2);border:2px solid transparent;transition:transform .15s,border-color .15s,background .15s;font-weight:700;font-size:12px}
+.emo .e{font-size:28px;line-height:1;transition:transform .2s}
+.emo:hover .e{transform:scale(1.12)}
+.emo.on{border-color:var(--accent);background:var(--accent-soft)}
+.emo.on .e{transform:scale(1.18)}
+.levels{display:flex;gap:8px}
+.lvl{flex:1;height:46px;border-radius:14px;background:var(--surface-2);border:2px solid var(--line);font-weight:800;font-size:16px;transition:all .15s}
+.lvl.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;color:var(--chip-ink)}
+
+/* section tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{border-radius:var(--r);padding:16px 14px;text-align:left;display:flex;flex-direction:column;gap:10px;min-height:128px;position:relative;transition:transform .15s}
+.tile:active{transform:scale(.97)}
+.tile .ic{font-size:28px;width:48px;height:48px;border-radius:16px;background:color-mix(in srgb, var(--surface) 70%, transparent);display:grid;place-items:center}
+.tile b{font-family:var(--display);font-size:14.5px;line-height:1.25}
+.tile span{font-size:12px;color:var(--muted);line-height:1.3}
+
+/* list items */
+.item{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:18px;background:var(--surface);box-shadow:var(--shadow)}
+.item .em{font-size:26px;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;flex:none}
+.item .body{flex:1;min-width:0}
+.item .body p{overflow-wrap:anywhere}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800}
+.pill.new{background:var(--accent-soft);color:var(--accent)}
+.pill.progress{background:var(--warn-soft);color:var(--warn)}
+.pill.done{background:var(--ok-soft);color:var(--ok)}
+.pill.main{background:var(--peach);color:var(--chip-ink)}
+.empty{text-align:center;padding:30px 18px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.empty .big{font-size:44px}
+
+/* bottom nav */
+.nav{display:flex;background:var(--surface);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));position:sticky;bottom:0;z-index:5}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:14px;color:var(--muted);font-size:11px;font-weight:800}
+.nav button .ni{font-size:20px;width:46px;height:30px;border-radius:12px;display:grid;place-items:center;transition:background .2s}
+.nav button.on{color:var(--accent)}
+.nav button.on .ni{background:var(--accent-soft)}
+
+/* overlay */
+#overlay{position:fixed;inset:0;z-index:50;display:none}
+#overlay.show{display:block}
+.backdrop{position:absolute;inset:0;background:rgba(20,18,50,.42);animation:fade .2s}
+.sheet{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:440px;max-height:88%;overflow-y:auto;background:var(--surface);border-radius:28px 28px 0 0;padding:10px 20px calc(24px + env(safe-area-inset-bottom,0px));animation:up .28s cubic-bezier(.2,.8,.2,1)}
+.sheet .grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 14px}
+@keyframes up{from{transform:translate(-50%,40px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+@keyframes fade{from{opacity:0}}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:16px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:all .25s;z-index:60;max-width:calc(100% - 32px);text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* welcome */
+.welcome{min-height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:40px 24px 32px;gap:24px;position:relative;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.9;animation:float 9s ease-in-out infinite}
+@keyframes float{50%{transform:translate(10px,-14px) scale(1.05)}}
+.hero-mark{width:132px;height:132px;border-radius:42px;background:var(--surface);box-shadow:var(--shadow-lg);display:grid;place-items:center}
+.wordmark{font-family:var(--display);font-weight:700;font-size:44px;letter-spacing:.16em}
+
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal .dh{font-size:11px;font-weight:800;color:var(--muted);padding-bottom:4px}
+.cal .d{aspect-ratio:1;max-width:100%;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:var(--surface-2);position:relative;line-height:1.05}
+.cal .d .de{font-size:15px}
+.cal .d.has{color:var(--on-pastel)}
+.cal .d.today{outline:2px solid var(--accent)}
+.cal .d.blank{background:transparent}
+.cal .d.dot::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);position:absolute;bottom:5px}
+.cal .d.future{opacity:.45}
+
+/* charts */
+.chart text{fill:var(--muted);font-size:10px;font-family:var(--body);font-weight:700}
+.bar{height:12px;border-radius:8px;background:var(--surface-2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:8px;background:var(--accent);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:12px;display:flex;flex-direction:column;gap:2px}
+.stat b{font-family:var(--display);font-size:20px;font-variant-numeric:tabular-nums}
+.stat span{font-size:11.5px;color:var(--muted);font-weight:700;line-height:1.2}
+
+/* breathing */
+.breath-wrap{display:grid;place-items:center;height:300px;position:relative}
+.ring{position:absolute;width:250px;height:250px;border-radius:50%;border:2px dashed color-mix(in srgb, var(--accent) 35%, transparent)}
+.circle{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 30%, #fff 0%, #CFE3FA 30%, #B9AEF0 100%);box-shadow:0 20px 50px rgba(110,95,214,.35);transition:transform 4s ease-in-out;display:grid;place-items:center}
+.circle.grow{transform:scale(2)}
+.circle span{font-family:var(--display);font-weight:700;color:#3A3570;font-size:13px;transition:transform 4s ease-in-out}
+.circle.grow span{transform:scale(.5)}
+.phase{font-family:var(--display);font-size:22px;text-align:center;min-height:32px}
+
+/* emotion world */
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wcard{border-radius:var(--r);padding:16px;text-align:left;display:flex;flex-direction:column;gap:6px;transition:transform .15s}
+.wcard:active{transform:scale(.97)}
+.wcard .e{font-size:38px}
+.wcard b{font-family:var(--display);font-size:15px;color:var(--on-pastel)}
+.wcard span{font-size:12px;color:var(--on-pastel);opacity:.75;line-height:1.3}
+.opt{width:100%;text-align:left;padding:14px;border-radius:16px;border:2px solid var(--line);background:var(--surface);font-weight:700;display:flex;gap:10px;align-items:center;transition:all .15s}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.pbar{height:8px;border-radius:8px;background:var(--surface-2);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--accent);border-radius:8px;transition:width .4s}
+
+/* grounding */
+.gstep{text-align:center;padding:28px 18px;border-radius:28px}
+.gnum{font-family:var(--display);font-size:72px;font-weight:700;line-height:1}
+.ticks{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.tick{width:46px;height:46px;border-radius:50%;border:2.5px dashed color-mix(in srgb, var(--on-pastel) 30%, transparent);font-size:20px;transition:all .2s;color:var(--on-pastel)}
+.tick.on{border-style:solid;border-color:var(--on-pastel);background:rgba(255,255,255,.7)}
+
+.safety{background:var(--rose);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:10px;color:var(--chip-ink)}
+.safety b{font-family:var(--display)}
+.note{background:var(--sky);border-radius:var(--r-sm);padding:12px 14px;font-size:13px;color:var(--chip-ink);line-height:1.45}
+.divider{height:1px;background:var(--line)}
+.menu{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.menu button{width:100%;display:flex;align-items:center;gap:12px;padding:15px 16px;text-align:left;font-weight:700;border-bottom:1px solid var(--line)}
+.menu button:last-child{border-bottom:0}
+.menu button .mi{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:18px;flex:none}
+.menu button .chev{margin-left:auto;color:var(--muted)}
+.switch{width:46px;height:28px;border-radius:99px;background:var(--line);position:relative;transition:background .2s;flex:none;margin-left:auto}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.switch.on{background:var(--accent)}
+.switch.on::after{left:21px}
+.prose h3{font-size:15px;margin-top:6px}
+.prose p,.prose li{font-size:14px;color:var(--ink)}
+.prose ul{margin:0;padding-left:18px}
+.mot .quote,.quote{font-family:var(--display);font-size:19px;line-height:1.45;color:var(--chip-ink);font-weight:700;text-wrap:pretty}
+.mbtn{min-height:42px;padding:0 14px;font-size:13.5px;flex:1 1 auto}
+.mbtn.on{background:var(--rose);border-color:transparent}
+.chip.eff{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);padding:7px 12px;font-size:12.5px;cursor:pointer}
+.chip.eff.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.promise{background:var(--surface);border-radius:16px;padding:12px 14px}
+
+
+/* ===== POP STYLE: outlined stickers, hard shadows ===== */
+:root{
+  --bg:#FFF7EA; --surface:#FFFFFF; --surface-2:#FFF0DA; --ink:#1E1B3A; --muted:#5E5978; --line:#EADFCB; --outline:#1E1B3A;
+  --accent:#5B4BDB; --accent-soft:#E2DBFF; --accent-ink:#FFFFFF;
+  --sky:#BCE0FF; --lilac:#D8CBFF; --mint:#BDEFCD; --peach:#FFD7AE; --rose:#FFC8DC; --teal:#BBECE4;
+  --shadow:3px 3px 0 var(--outline); --shadow-lg:6px 6px 0 var(--outline);
+  --r:20px; --r-sm:14px;
+  --display:"Rubik","Nunito",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16142B; --surface:#221F43; --surface-2:#2A274F; --ink:#F5F1FF; --muted:#B4AED6; --line:#36325F; --outline:#8F84FF;
+    --accent:#A79BFF; --accent-soft:#38327A; --accent-ink:#16142B;
+    --sky:#2B4A72; --lilac:#3E3577; --mint:#24503F; --peach:#5A4130; --rose:#5A3049; --teal:#235150;
+    --shadow:3px 3px 0 var(--outline); --shadow-lg:6px 6px 0 var(--outline);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16142B; --surface:#221F43; --surface-2:#2A274F; --ink:#F5F1FF; --muted:#B4AED6; --line:#36325F; --outline:#8F84FF;
+  --accent:#A79BFF; --accent-soft:#38327A; --accent-ink:#16142B;
+  --sky:#2B4A72; --lilac:#3E3577; --mint:#24503F; --peach:#5A4130; --rose:#5A3049; --teal:#235150;
+  --shadow:3px 3px 0 var(--outline); --shadow-lg:6px 6px 0 var(--outline);
+}
+body{background-color:var(--bg);background-image:radial-gradient(var(--line) 1.2px,transparent 1.2px);background-size:20px 20px}
+#app{background:transparent}
+h1,h2,h3{font-weight:700;letter-spacing:-.015em}
+.logo{font-weight:800;letter-spacing:.04em}
+.wordmark{font-weight:800;letter-spacing:.06em;font-size:50px}
+.card,.item,.stat,.menu,.iconbtn,.avatar,.tile,.wcard,.opt,.input,.seg,.lvl,.emo,.btn,.gstep,.safety,.note,.chip,.hero-mark,.sheet,#toast,.cal .d:not(.blank),.bar,.pbar{border:2px solid var(--outline)}
+.card,.item,.stat,.menu,.tile,.wcard,.iconbtn,.hero-mark{box-shadow:var(--shadow)}
+.btn{border-radius:14px;box-shadow:var(--shadow);font-family:var(--display);font-weight:600;letter-spacing:.01em}
+.btn-ghost{border-color:transparent;box-shadow:none}
+.btn:active,.tile:active,.wcard:active,.iconbtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--outline)}
+.tile:hover,.wcard:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--outline)}
+.tile,.wcard{transition:transform .12s,box-shadow .12s}
+.tile b,.wcard b{font-weight:700}
+.tile .ic{border:2px solid var(--outline);background:var(--surface)}
+.input:focus{border-color:var(--accent);box-shadow:3px 3px 0 var(--accent)}
+.emo{background:var(--surface)}
+.emo.on{background:var(--peach);border-color:var(--outline);box-shadow:var(--shadow)}
+.lvl{background:var(--surface)}
+.lvl.on{background:var(--accent);border-color:var(--outline);box-shadow:var(--shadow);color:var(--accent-ink)}
+.seg{background:var(--surface-2);border-radius:14px}
+.seg button.on{background:var(--accent);color:var(--accent-ink);box-shadow:none}
+.pill{border:1.5px solid var(--outline)}
+.nav{border-top:2px solid var(--outline);background:var(--surface)}
+.nav button .ni{border:2px solid transparent}
+.nav button.on{color:var(--ink)}
+.nav button.on .ni{background:var(--peach);border-color:var(--outline)}
+.sheet{border-bottom:0;box-shadow:0 -4px 0 var(--outline)}
+.blob{filter:none;border:2px solid var(--outline);opacity:1}
+.circle{border:2px solid var(--outline);box-shadow:5px 5px 0 var(--outline);background:radial-gradient(circle at 35% 30%,#fff 0%,#BCE0FF 35%,#D8CBFF 100%)}
+.ring{border-color:var(--outline);border-width:2px}
+.tick.on{background:#fff}
+.cal .d.today{outline:3px solid var(--accent);outline-offset:1px}
+.note{background:var(--sky)}
+.item .em{border:2px solid var(--outline)}
+@media (min-width:600px){#app{border:2px solid var(--outline);box-shadow:8px 8px 0 var(--outline);background:var(--bg)}}
+</style>
+
+<div id="app"><div class="scroll" id="scroll"></div></div>
+<div id="overlay"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============ CONTENT ============ */
+const EMO=[
+ {k:'great',e:'😊',t:'Керемет',c:'#FFE6A8'},
+ {k:'good',e:'🙂',t:'Жақсы',c:'#CDEFD9'},
+ {k:'ok',e:'😐',t:'Қалыпты',c:'#DCE5F2'},
+ {k:'down',e:'😟',t:'Көңілсіз',c:'#E3DAF6'},
+ {k:'sad',e:'😢',t:'Мұңды',c:'#CDE2F7'},
+ {k:'angry',e:'😠',t:'Ашулы',c:'#F8D2CE'},
+ {k:'anxious',e:'😰',t:'Мазасыз',c:'#F4E1C6'}
+];
+const EM=Object.fromEntries(EMO.map(x=>[x.k,x]));
+const LVL=['','Өте төмен','Төмен','Орташа','Жақсы','Өте жақсы'];
+const MONTHS=['Қаңтар','Ақпан','Наурыз','Сәуір','Мамыр','Маусым','Шілде','Тамыз','Қыркүйек','Қазан','Қараша','Желтоқсан'];
+const WD=['Дс','Сс','Ср','Бс','Жм','Сб','Жс'];
+
+const WORLD=[
+ {k:'joy',e:'😄',t:'Қуаныш',c:'#FFE6A8',s:'Жеңіл әрі жылы сезім',
+  what:'Қуаныш — бір нәрсе ойдағыдай болғанда пайда болатын жеңіл, жылы сезім. Денең жеңілдеп, күлгің келеді.',
+  when:['Жақсы баға алғанда','Досыңмен кездескенде','Жаңа нәрсені үйренгенде'],
+  say:'«Мен бүгін өте қуаныштымын, себебі…»',
+  help:'Қуанышыңды жақындарыңмен бөліс. Бұл сәтті «Бүгінгі жақсы сәтім» күнделігіне жазып қой.'},
+ {k:'sad',e:'😢',t:'Қайғы',c:'#CDE2F7',s:'Ауыр, мұңды сезім',
+  what:'Қайғы — бір нәрседен айырылғанда немесе күткенің болмағанда туатын ауыр сезім. Ол уақыт өте жеңілдейді.',
+  when:['Досыңмен ренжіскенде','Жақсы көретін нәрсең жоғалғанда','Бір іс ойдағыдай болмағанда'],
+  say:'«Маған қазір мұңды, себебі… Менімен сөйлескің келе ме?»',
+  help:'Сенім артатын адаммен сөйлес. Жылау — қалыпты нәрсе, ол сезімді жеңілдетеді.'},
+ {k:'fear',e:'😨',t:'Қорқыныш',c:'#DCE5F2',s:'Қауіп сезгенде пайда болады',
+  what:'Қорқыныш — қауіп төнгендей сезілгенде денені қорғауға дайындайтын сезім. Жүрек жиі соғып, алақан терлеуі мүмкін.',
+  when:['Тақтаға шыққанда','Жаңа ортаға барғанда','Қараңғыда немесе бейтаныс жерде'],
+  say:'«Мен … қорқамын. Маған қолдау керек.»',
+  help:'Баяу тыныс ал. Қорқынышыңды ересек адамға айт — бірге шешім табу оңайырақ.'},
+ {k:'anger',e:'😠',t:'Ашулану',c:'#F8D2CE',s:'Күшті, ыстық сезім',
+  what:'Ашу — әділетсіздік көргенде немесе шекараң бұзылғанда туатын күшті сезім. Ашулану қалыпты, маңыздысы — оны ешкімді ренжітпей білдіру.',
+  when:['Затыңды рұқсатсыз алғанда','Сені тыңдамағанда','Әділетсіз жағдайда'],
+  say:'«Мен ашуланып тұрмын, себебі… Маған сабырға келу үшін біраз уақыт керек.»',
+  help:'Әрекет етпес бұрын 10-ға дейін сана немесе 3 терең дем ал.'},
+ {k:'surprise',e:'😲',t:'Таңғалу',c:'#D3F0DE',s:'Күтпеген сәттегі сезім',
+  what:'Таңғалу — күтпеген нәрсе болғанда бір сәтке пайда болатын сезім. Ол қуанышты да, алаңдатарлық та болуы мүмкін.',
+  when:['Тосын сыйлық алғанда','Қызық дерек білгенде','Жоспар кенет өзгергенде'],
+  say:'«Мен таң қалдым! Мұны күтпеп едім.»',
+  help:'Таңғалу — қызығушылықтың бастауы. Жаңа нәрсе туралы көбірек сұра.'},
+ {k:'shame',e:'😳',t:'Ұялу',c:'#FADFEA',s:'Ыңғайсыз болған сәт',
+  what:'Ұялу — басқалар сені қалай бағалайды деп алаңдағанда туатын сезім. Бет қызарып, жасырынғың келуі мүмкін.',
+  when:['Қателескенде','Көпшілік алдында сөйлегенде','Біреу сені сынағанда'],
+  say:'«Маған ыңғайсыз болды, себебі…»',
+  help:'Барлық адам қателеседі. Өзіңе досыңа айтатындай жылы сөз айт.'},
+ {k:'anx',e:'😰',t:'Мазасыздық',c:'#F4E1C6',s:'Алдағы нәрсеге алаңдау',
+  what:'Мазасыздық — болашақта бір жаман нәрсе болуы мүмкін деп алаңдау. Ойлар қайта-қайта айнала береді.',
+  when:['Емтихан алдында','Жаңа сыныпқа барарда','Маңызды жарыс алдында'],
+  say:'«Мен … туралы уайымдап жүрмін.»',
+  help:'«5–4–3–2–1» жаттығуын орында — ол назарыңды қазіргі сәтке қайтарады.'},
+ {k:'lonely',e:'😔',t:'Жалғыздық',c:'#E3DAF6',s:'Ешкім жоқтай сезіну',
+  what:'Жалғыздық — өзіңді ешкім түсінбейтіндей немесе қасыңда ешкім жоқтай сезіну. Бұл сезім көп адамда болады.',
+  when:['Жаңа мектепке ауысқанда','Достарың алыста болғанда','Ойынға қосылмай қалғанда'],
+  say:'«Мен қазір өзімді жалғыз сезінемін. Бірге уақыт өткізгім келеді.»',
+  help:'Бір адамға хабарлас немесе үйірмеге жазыл. Мектеп психологымен сөйлесу де көмектеседі.'},
+ {k:'confident',e:'😎',t:'Сенімділік',c:'#DDF2F0',s:'Өз күшіңе сену',
+  what:'Сенімділік — өз күшіңе, мүмкіндігіңе сену. Ол тәжірибе мен дайындық арқылы өседі.',
+  when:['Жақсы дайындалғанда','Бір нәрсені меңгергенде','Біреу сені қолдағанда'],
+  say:'«Мен мұны істей аламын, себебі бұрын да істедім.»',
+  help:'«Менің жетістіктерім» күнделігін оқы — ол сенімділігіңді нығайтады.'},
+ {k:'grateful',e:'🙏',t:'Ризашылық',c:'#FDEAD8',s:'Жақсылықты байқау',
+  what:'Ризашылық — біреудің жақсылығын немесе өміріңдегі жақсы нәрселерді байқау. Ол көңіл күйді жылытады.',
+  when:['Досың көмектескенде','Анаң дәмді ас дайындағанда','Мұғалім сені мақтағанда'],
+  say:'«Рақмет саған, сенің көмегің мен үшін маңызды.»',
+  help:'Күн сайын риза болған 3 нәрсені жаз.'}
+];
+const WK=Object.fromEntries(WORLD.map(x=>[x.k,x]));
+const QUIZ=[
+ {q:'Сен ертең бақылау жұмысы бар екенін білдің. Түні бойы ойлап, ұйықтай алмадың.',a:'anx',o:['joy','anx','anger','surprise']},
+ {q:'Досың туған күніңе өзі жасаған сыйлық әкелді.',a:'grateful',o:['shame','grateful','fear','lonely']},
+ {q:'Сыныптасың сенің дәптеріңді сұрамай алып, жыртып қойды.',a:'anger',o:['anger','joy','confident','grateful']},
+ {q:'Үзілісте бәрі ойнап жатыр, ал сені ешкім шақырмады.',a:'lonely',o:['surprise','lonely','confident','joy']},
+ {q:'Тақтаға шыққанда сөзіңді ұмытып қалдың, кейбіреулер күлді.',a:'shame',o:['shame','grateful','joy','confident']},
+ {q:'Ай бойы дайындалып, жарыста бірінші орын алдың.',a:'joy',o:['fear','sad','joy','anx']},
+ {q:'Сабақ кезінде мұғалім кенеттен сынып саяхатқа баратынын айтты.',a:'surprise',o:['surprise','shame','sad','anger']},
+ {q:'Сүйікті мысығың ауырып, ветеринарға апарды.',a:'sad',o:['joy','sad','confident','surprise']}
+];
+const STR_CATS=[
+ {k:'qualities',e:'🌱',t:'Менің жақсы қасиеттерім',p:'Сенің қандай жақсы қасиеттерің бар? (мысалы: мейірімдімін, тыңдай білемін)'},
+ {k:'achievements',e:'🏅',t:'Менің жетістіктерім',p:'Кішкентай болса да, қандай жетістікке жеттің?'},
+ {k:'proud',e:'⭐',t:'Мен мақтан тұтатын ісім',p:'Қандай ісіңді мақтан тұтасың?'},
+ {k:'moment',e:'🌤️',t:'Бүгінгі жақсы сәтім',p:'Бүгін қандай жақсы сәт болды?'},
+ {k:'goal',e:'🎯',t:'Менің мақсатым',p:'Жақын арада неге жеткің келеді? Бірінші қадамың қандай?'}
+];
+const SC=Object.fromEntries(STR_CATS.map(x=>[x.k,x]));
+const REQ_CATS=['Көңіл күйіме байланысты','Мектептегі қиындықтар','Достармен қарым-қатынас','Отбасылық жағдай','Өзімді түсіну','Басқа мәселе'];
+const TIMES=['08:30–09:00','Үлкен үзілісте','12:00–12:30','13:30–14:00','Сабақтан кейін','15:00–16:00'];
+const STATUS={new:'Жаңа',progress:'Қаралуда',done:'Жабылды'};
+const EXERCISES=[
+ {id:'ex-breath',title:'Тыныс алу',description:'Анимациялық шеңбермен бірге баяу дем алып, дем шығар.',category:'breathing',duration:3,e:'🫧',tint:'--sky'},
+ {id:'ex-ground',title:'5–4–3–2–1',description:'Сезім мүшелері арқылы назарды қазіргі сәтке қайтару.',category:'grounding',duration:4,e:'🖐️',tint:'--mint'},
+ {id:'ex-relax',title:'Босаңсу',description:'Денені біртіндеп босаңсытуға арналған қысқа нұсқаулық.',category:'relax',duration:2,e:'🌙',tint:'--lilac'}
+];
+const GROUND=[
+ {n:5,t:'Көр',d:'Айналаңнан көріп тұрған 5 нәрсені байқа. Әрқайсысын ішіңнен ата.',e:'👀',c:'#CDE2F7'},
+ {n:4,t:'Жанас',d:'4 сезімді немесе жанасуды байқа: киімің, орындық, қолың, еден.',e:'✋',c:'#CDEFD9'},
+ {n:3,t:'Тыңда',d:'3 дыбысты тыңда: алыстағы, жақындағы, өз тынысыңды.',e:'👂',c:'#E3DAF6'},
+ {n:2,t:'Иіскe',d:'2 иісті байқа. Иіс сезілмесе, ұнайтын иісті есіңе түсір.',e:'👃',c:'#FDEAD8'},
+ {n:1,t:'Ойла',d:'1 жағымды ойға назар аудар: сені қуантатын адам, орын немесе сәт.',e:'💭',c:'#FFE6A8'}
+];
+GROUND[3].t='Иіске';
+const RELAX=[
+ {e:'🪑',t:'Ыңғайлы отыр',d:'Арқаңды түзу ұста, аяқтарыңды еденге қой. Көзіңді жұм немесе бір нүктеге қара.'},
+ {e:'🤷',t:'Иықтар',d:'Иықтарыңды құлағыңа қарай көтеріп, 5 секунд ұста… Енді баяу түсіріп, босат.'},
+ {e:'✊',t:'Қолдар',d:'Жұдырығыңды қатты қысып, 5 секунд ұста… Саусақтарыңды жай ашып, жылуды сез.'},
+ {e:'😌',t:'Бет',d:'Маңдайыңды, қасыңды, жағыңды босат. Тісіңді қыспа, ерніңді сәл аш.'},
+ {e:'🦶',t:'Аяқтар',d:'Табаныңды еденге басып, денеңнің салмағын сез. Сен тұрақтысың.'},
+ {e:'💜',t:'Жылы сөз',d:'Ішіңнен айт: «Мен қауіпсізбін. Мен қазір тынышпын. Мен өзіме қамқор боламын.»'}
+];
+const AVATARS=['🦊','🐼','🐨','🦉','🐬','🌻','🌙','⭐','🐱','🐢','🦋','🍀'];
+const RISK=['өзіме зиян','өлгім келеді','өмір сүргім келмейді','өзімді өлтір','суицид','асылып','тамырымды','жоғалғым келеді','мені ұрады','ұрып-соғ','зорлық','өлтіремін','ешкімге керек емеспін','умереть','не хочу жить','убить себя','покончить','режу себя','бьют меня'];
+const hasRisk=t=>{t=(t||'').toLowerCase();return RISK.some(w=>t.includes(w))};
+const QUOTES=[
+ 'Сенің қолыңнан келеді! Өзіңе сенуді ешқашан тоқтатпа.',
+ 'Әрбір қателік – жаңа тәжірибе. Қателесуден қорықпа, одан сабақ ал.',
+ 'Өзіңді өзгелермен салыстырма, әр адамның өз жолы мен даму қарқыны бар.',
+ 'Бүгінгі кішкентай қадамың – ертеңгі үлкен жетістігіңнің бастауы.',
+ 'Сенің ойың маңызды, сенің пікірің құнды.',
+ 'Қиындықтар уақытша, ал сенің алға ұмтылуың маңызды.',
+ 'Бір күнгі сәтсіздік сенің қабілетіңді анықтамайды.',
+ 'Өзіңді бағала, себебі сен қайталанбас тұлғасың.',
+ 'Арманың үлкен болса, алғашқы қадамыңды бүгін жаса.',
+ 'Өзіңе мейірімді бол. Сен де қолдауға лайықсың.',
+ 'Басқалардың пікірінен қорықпай, өз ойыңды еркін жеткіз.',
+ 'Жеңіс әрдайым бірінші болу емес, кешегі өзіңнен жақсы болу.'
+];
+const EFFECTS=[['up','😊','Көңілім көтерілді'],['bit','🙂','Аздап әсер етті'],['none','😐','Өзгеріс жоқ']];
+const EFF=Object.fromEntries(EFFECTS.map(([k,e,t])=>[k,[e,t]]));
+const PROMISE_EX=['Бүгін сабақта бір рет қол көтеремін','Қателессем, өзімді кешіремін','Бір адамға жақсы сөз айтамын','Үй тапсырмасын уақытында бітіремін'];
+
+
+/* ============ DATABASE (IndexedDB, memory fallback) ============ */
+const STORES={users:['email'],moodEntries:['user_id'],strengthJournal:['user_id'],psychologistRequests:['user_id','status'],exercises:['category'],motivation:['user_id'],promises:['user_id'],meta:[]};
+const DB={
+ db:null,mem:null,
+ open(){return new Promise(res=>{
+  try{
+   const r=indexedDB.open('sezim_db',2);
+   r.onupgradeneeded=()=>{const d=r.result;for(const [n,idx] of Object.entries(STORES)){if(d.objectStoreNames.contains(n))continue;const s=d.createObjectStore(n,{keyPath:'id'});idx.forEach(i=>s.createIndex(i,i))}};
+   r.onsuccess=()=>{this.db=r.result;res()};
+   r.onerror=()=>{this.useMem();res()};
+   r.onblocked=()=>{this.useMem();res()};
+  }catch(e){this.useMem();res()}
+ })},
+ useMem(){this.mem=Object.fromEntries(Object.keys(STORES).map(k=>[k,new Map()]))},
+ tx(store,mode,fn){
+  if(this.mem){return Promise.resolve(fn(null))}
+  return new Promise((res,rej)=>{const t=this.db.transaction(store,mode);const s=t.objectStore(store);const r=fn(s);t.oncomplete=()=>res(r&&r.result!==undefined?r.result:r);t.onerror=()=>rej(t.error)})
+ },
+ put(store,o){if(this.mem){this.mem[store].set(o.id,structuredClone(o));return Promise.resolve(o)}return this.tx(store,'readwrite',s=>s.put(o)).then(()=>o)},
+ get(store,id){if(this.mem)return Promise.resolve(structuredClone(this.mem[store].get(id)));return new Promise((res,rej)=>{const r=this.db.transaction(store).objectStore(store).get(id);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})},
+ all(store){if(this.mem)return Promise.resolve([...this.mem[store].values()].map(x=>structuredClone(x)));return new Promise((res,rej)=>{const r=this.db.transaction(store).objectStore(store).getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})},
+ by(store,idx,val){if(this.mem)return this.all(store).then(a=>a.filter(x=>x[idx]===val));return new Promise((res,rej)=>{const r=this.db.transaction(store).objectStore(store).index(idx).getAll(val);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})},
+ del(store,id){if(this.mem){this.mem[store].delete(id);return Promise.resolve()}return this.tx(store,'readwrite',s=>s.delete(id))}
+};
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
+const nowISO=()=>new Date().toISOString();
+const dayKey=d=>{d=d?new Date(d):new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+
+/* password hashing — PBKDF2-SHA256 */
+async function hashPw(pw,saltHex){
+ const salt=saltHex?Uint8Array.from(saltHex.match(/../g).map(h=>parseInt(h,16))):crypto.getRandomValues(new Uint8Array(16));
+ const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+ const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:120000,hash:'SHA-256'},key,256);
+ const hex=a=>[...new Uint8Array(a)].map(b=>b.toString(16).padStart(2,'0')).join('');
+ return {hash:hex(bits),salt:hex(salt)};
+}
+
+/* ============ REPOSITORY with access control ============ */
+const Repo={
+ me(){if(!S.user)throw new Error('Кіру қажет');return S.user},
+ own(o){if(!o||o.user_id!==this.me().id)throw new Error('Рұқсат жоқ');return o},
+ async register(d){
+  const email=d.email.trim().toLowerCase();
+  if((await DB.by('users','email',email)).length)throw new Error('Бұл пошта немесе логин бұрын тіркелген');
+  const {hash,salt}=await hashPw(d.password);
+  const u={id:uid(),full_name:d.full_name.trim(),class:d.class,school:d.school.trim(),email,created_at:nowISO(),pw_hash:hash,pw_salt:salt,avatar:AVATARS[Math.floor(Math.random()*AVATARS.length)],privacy_accepted_at:nowISO(),guardian_consent_at:nowISO()};
+  await DB.put('users',u);return u;
+ },
+ async login(email,pw){
+  const [u]=await DB.by('users','email',email.trim().toLowerCase());
+  if(!u||!u.pw_hash)throw new Error('Логин немесе құпиясөз қате');
+  const {hash}=await hashPw(pw,u.pw_salt);
+  if(hash!==u.pw_hash)throw new Error('Логин немесе құпиясөз қате');
+  return u;
+ },
+ async updateMe(p){const u={...this.me(),...p};await DB.put('users',u);S.user=u;return u},
+ async moods(){return (await DB.by('moodEntries','user_id',this.me().id)).sort((a,b)=>b.date.localeCompare(a.date))},
+ async addMood({emotion,mood_level,note}){
+  const me=this.me();const day=dayKey();
+  const today=(await DB.by('moodEntries','user_id',me.id)).filter(e=>e.day===day);
+  const e={id:uid(),user_id:me.id,emotion,mood_level,note:(note||'').trim(),date:nowISO(),day,is_main:!today.some(x=>x.is_main)};
+  await DB.put('moodEntries',e);return e;
+ },
+ async setMain(id){
+  const e=this.own(await DB.get('moodEntries',id));
+  const same=(await DB.by('moodEntries','user_id',e.user_id)).filter(x=>x.day===e.day);
+  for(const x of same){x.is_main=x.id===id;await DB.put('moodEntries',x)}
+ },
+ async delMood(id){
+  const e=this.own(await DB.get('moodEntries',id));await DB.del('moodEntries',id);
+  if(e.is_main){const rest=(await DB.by('moodEntries','user_id',e.user_id)).filter(x=>x.day===e.day).sort((a,b)=>a.date.localeCompare(b.date));if(rest[0]){rest[0].is_main=true;await DB.put('moodEntries',rest[0])}}
+ },
+ async journal(){return (await DB.by('strengthJournal','user_id',this.me().id)).sort((a,b)=>b.created_at.localeCompare(a.created_at))},
+ async addJournal(category,content){const j={id:uid(),user_id:this.me().id,category,content:content.trim(),created_at:nowISO()};await DB.put('strengthJournal',j);return j},
+ async delJournal(id){this.own(await DB.get('strengthJournal',id));await DB.del('strengthJournal',id)},
+ async requests(){return (await DB.by('psychologistRequests','user_id',this.me().id)).sort((a,b)=>b.created_at.localeCompare(a.created_at))},
+ async addRequest(r){
+  const me=this.me();
+  const o={id:uid(),user_id:me.id,request_type:r.request_type,category:r.category||null,message:r.message.trim(),preferred_date:r.preferred_date||null,preferred_time:r.preferred_time||null,status:'new',created_at:nowISO(),
+   student_name:r.student_name||me.full_name,student_class:r.student_class||me.class,student_school:me.school,consent_share:true,attention:hasRisk(r.message)};
+  await DB.put('psychologistRequests',o);return o;
+ },
+ async deleteAccount(){
+  const me=this.me();
+  for(const st of ['moodEntries','strengthJournal','psychologistRequests','motivation','promises'])for(const x of await DB.by(st,'user_id',me.id))await DB.del(st,x.id);
+  await DB.del('users',me.id);
+ },
+ /* motivation: per-user quote state + one promise a day */
+ async motState(){const rows=await DB.by('motivation','user_id',this.me().id);return Object.fromEntries(rows.map(r=>[r.quote_id,r]))},
+ async motSet(qid,patch){const me=this.me();const id=me.id+':'+qid;const cur=await DB.get('motivation',id)||{id,user_id:me.id,quote_id:qid,liked:false,favorite:false,effect:null};const o={...cur,...patch,updated_at:nowISO()};await DB.put('motivation',o);return o},
+ async todayQuote(){const me=this.me();const day=dayKey();const m=await DB.get('meta','mot_'+me.id);if(m&&m.day===day)return m.idx;let h=0;for(const c of me.id+day)h=(h*31+c.charCodeAt(0))>>>0;const idx=h%QUOTES.length;await DB.put('meta',{id:'mot_'+me.id,day,idx});return idx},
+ async nextQuote(cur){const me=this.me();let idx=Math.floor(Math.random()*(QUOTES.length-1));if(idx>=cur)idx++;await DB.put('meta',{id:'mot_'+me.id,day:dayKey(),idx});return idx},
+ async promises(){return (await DB.by('promises','user_id',this.me().id)).sort((a,b)=>b.created_at.localeCompare(a.created_at))},
+ async savePromise(content){const me=this.me();const day=dayKey();const ex=(await DB.by('promises','user_id',me.id)).find(p=>p.day===day);const o={...(ex||{id:uid(),user_id:me.id,day,created_at:nowISO(),done:false}),content:content.trim(),updated_at:nowISO()};await DB.put('promises',o);return o},
+ async togglePromise(id){const p=this.own(await DB.get('promises',id));p.done=!p.done;await DB.put('promises',p);return p},
+ async delPromise(id){this.own(await DB.get('promises',id));await DB.del('promises',id)},
+ /* psychologist — only requests the student chose to send */
+ adminCheck(){if(!S.admin)throw new Error('Рұқсат жоқ')},
+ async allRequests(){this.adminCheck();return (await DB.all('psychologistRequests')).sort((a,b)=>b.created_at.localeCompare(a.created_at))},
+ async setStatus(id,status){this.adminCheck();const r=await DB.get('psychologistRequests',id);r.status=status;r.updated_at=nowISO();await DB.put('psychologistRequests',r)}
+};
+
+/* ============ STATE / ROUTER ============ */
+const S={user:null,admin:false,screen:'welcome',params:{},stack:[],data:{},draft:{emo:null,lvl:0},cal:{},tab:{},timers:[],quiz:null,ground:0,relax:{i:0,paused:false}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtDay=k=>{const [y,m,d]=k.split('-').map(Number);const t=dayKey(),yst=dayKey(Date.now()-864e5);if(k===t)return 'Бүгін';if(k===yst)return 'Кеше';return d+' '+MONTHS[m-1].toLowerCase()+(y!==new Date().getFullYear()?' '+y:'')};
+const fmtTime=iso=>{const d=new Date(iso);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const fmtDT=iso=>fmtDay(dayKey(iso))+', '+fmtTime(iso);
+const firstName=n=>(n||'').trim().split(/\s+/)[0]||'досым';
+
+function clearTimers(){S.timers.forEach(t=>{clearTimeout(t);clearInterval(t)});S.timers=[]}
+async function go(name,params={},opts={}){
+ clearTimers();
+ const v=V[name];
+ if(v.auth&&!S.user)return go('auth');
+ if(v.admin&&!S.admin)return go('adminLogin');
+ if(!opts.back&&!opts.replace&&S.screen&&S.screen!==name)S.stack.push({name:S.screen,params:S.params});
+ if(opts.reset)S.stack=[];
+ S.screen=name;S.params=params;
+ try{S.data=v.load?await v.load(params):{}}catch(e){S.data={};toast(e.message)}
+ render(!opts.keepScroll);
+}
+function back(){const p=S.stack.pop();if(p)go(p.name,p.params,{back:true});else go(S.user?'home':'welcome',{}, {back:true})}
+function render(resetScroll=true,anim=true){
+ const v=V[S.screen];const sc=$('#scroll');const top=sc.scrollTop;
+ sc.innerHTML=`<div class="${v.bare?'':'screen'} ${anim?'enter':''}">${v.html(S.data,S.params)}</div>`;
+ const old=document.querySelector('#app>.nav');if(old)old.remove();
+ if(v.nav)$('#app').insertAdjacentHTML('beforeend',navHTML(v.nav));
+ sc.scrollTop=resetScroll?0:top;
+ v.mount&&v.mount(S.data,S.params);
+}
+function rerender(){render(false,false)}
+const NAV=[['home','🏠','Басты бет'],['mood','📔','Көңіл күйім'],['calm','🧘','Жаттығулар'],['psych','💬','Психолог'],['profile','👤','Профиль']];
+const navHTML=g=>`<nav class="nav" aria-label="Негізгі навигация">${NAV.map(([k,i,t])=>`<button data-tab="${k}" class="${g===k?'on':''}" aria-current="${g===k?'page':'false'}"><span class="ni">${i}</span>${t}</button>`).join('')}</nav>`;
+
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2600)}
+function sheet(html){const o=$('#overlay');o.innerHTML=`<div class="backdrop" data-act="closeSheet"></div><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div>`;o.classList.add('show')}
+function closeSheet(){const o=$('#overlay');o.classList.remove('show');o.innerHTML=''}
+function confirmSheet(title,text,okLabel,onOk,danger=true){
+ sheet(`<div class="stack"><h2 style="font-size:19px">${title}</h2><p class="muted">${text}</p><button class="btn ${danger?'btn-danger':'btn-primary'} btn-block" id="cfOk">${okLabel}</button><button class="btn btn-line btn-block" data-act="closeSheet">Бас тарту</button></div>`);
+ $('#cfOk').onclick=async()=>{closeSheet();await onOk()};
+}
+function safetySheet(){
+ sheet(`<div class="stack">
+  <div class="safety"><b style="font-size:18px">💜 Сен жалғыз емессің</b>
+  <p>Сенің жазбаңда маңызды сөздер бар. Біз диагноз қоймаймыз, бірақ қазір сенім артатын ересек адаммен — ата-анаңмен, мұғаліміңмен немесе мектеп психологымен сөйлескенің дұрыс.</p>
+  <p><b>Шұғыл көмек:</b> 112<br><b>Балалар мен жасөспірімдерге арналған сенім телефоны:</b> 150 (тегін, тәулік бойы)</p></div>
+  <button class="btn btn-primary btn-block" data-act="sheetGo" data-to="psychSupport">Психологқа жазу</button>
+  <button class="btn btn-soft btn-block" data-act="sheetGo" data-to="breath">Тыныс алу жаттығуы</button>
+  <button class="btn btn-line btn-block" data-act="closeSheet">Жабу</button></div>`);
+}
+
+/* ============ SHARED UI ============ */
+const LOGO=(s=30)=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg${s}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9ED0F5"/><stop offset="1" stop-color="#A895F0"/></linearGradient></defs><rect width="48" height="48" rx="15" fill="url(#lg${s})"/><circle cx="19" cy="21" r="2.6" fill="#fff"/><circle cx="29" cy="21" r="2.6" fill="#fff"/><path d="M16.5 28.5c4.2 5 10.8 5 15 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="37" cy="11" r="4" fill="#CDEFD9"/></svg>`;
+const avatarHTML=u=>`<span class="avatar">${u&&u.photo?`<img src="${u.photo}" alt="Профиль суреті">`:esc(u?.avatar||'🙂')}</span>`;
+const topbar=(title,backBtn=true,right='')=>`<div class="topbar">${backBtn?`<button class="iconbtn" data-act="back" aria-label="Артқа">←</button>`:''}<h1>${title}</h1>${right}</div>`;
+const emoPicker=(sel,id='emo')=>`<div class="emo-grid" role="radiogroup" aria-label="Эмоция">${EMO.map(x=>`<button type="button" class="emo ${sel===x.k?'on':''}" data-act="pickEmo" data-v="${x.k}" data-grp="${id}" role="radio" aria-checked="${sel===x.k}"><span class="e">${x.e}</span>${x.t}</button>`).join('')}</div>`;
+const lvlPicker=(sel,id='lvl')=>`<div class="levels" role="radiogroup" aria-label="Көңіл күй деңгейі">${[1,2,3,4,5].map(n=>`<button type="button" class="lvl ${sel===n?'on':''}" data-act="pickLvl" data-v="${n}" data-grp="${id}" role="radio" aria-checked="${sel===n}">${n}</button>`).join('')}</div><div class="row between small muted" style="margin-top:4px"><span>1 — өте төмен</span><span>${sel?'<b style="color:var(--accent)">'+LVL[sel]+'</b>':''}</span><span>5 — өте жақсы</span></div>`;
+const moodItem=e=>{const m=EM[e.emotion];return `<div class="item"><div class="em" style="background:${m.c}">${m.e}</div><div class="body stack-sm" style="gap:3px"><div class="row" style="gap:8px;flex-wrap:wrap"><b>${m.t}</b><span class="small muted">${fmtTime(e.date)} · ${e.mood_level}/5</span>${e.is_main?'<span class="pill main">Негізгі</span>':''}</div>${e.note?`<p class="small">${esc(e.note)}</p>`:''}</div><button class="iconbtn" style="width:34px;height:34px;box-shadow:none;background:var(--surface-2)" data-act="moodMenu" data-id="${e.id}" aria-label="Жазба әрекеттері">⋯</button></div>`};
+function calendar(key,dayFn){
+ const off=S.cal[key]||0;const base=new Date();base.setDate(1);base.setMonth(base.getMonth()+off);
+ const y=base.getFullYear(),m=base.getMonth();const first=(new Date(y,m,1).getDay()+6)%7;const n=new Date(y,m+1,0).getDate();const today=dayKey();
+ let cells='';for(let i=0;i<first;i++)cells+='<div class="d blank"></div>';
+ for(let d=1;d<=n;d++){const k=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');const info=dayFn(k)||{};
+  cells+=`<button class="d ${info.cls||''} ${k===today?'today':''} ${k>today?'future':''}" style="${info.bg?'background:'+info.bg:''}" data-act="calDay" data-cal="${key}" data-day="${k}" aria-label="${d} ${MONTHS[m]}">${info.e?`<span class="de">${info.e}</span>`:''}<span>${d}</span></button>`}
+ return `<div class="stack-sm"><div class="row between"><button class="iconbtn" style="width:36px;height:36px" data-act="calNav" data-cal="${key}" data-d="-1" aria-label="Алдыңғы ай">‹</button><b style="font-family:var(--display)">${MONTHS[m]} ${y}</b><button class="iconbtn" style="width:36px;height:36px" data-act="calNav" data-cal="${key}" data-d="1" aria-label="Келесі ай" ${off>=0?'disabled':''}>›</button></div><div class="cal">${WD.map(w=>`<div class="dh">${w}</div>`).join('')}${cells}</div></div>`;
+}
+const disclaimer=`<p class="small muted" style="text-align:center">SEZIM диагноз қоймайды және психологтың кәсіби көмегін алмастырмайды.</p>`;
+
+/* ============ VIEWS ============ */
+const V={};
+
+V.welcome={bare:true,html:()=>`<div class="welcome">
+ <div class="blob" style="width:240px;height:240px;background:var(--sky);top:-60px;right:-70px"></div>
+ <div class="blob" style="width:180px;height:180px;background:var(--lilac);top:220px;left:-80px;animation-delay:-3s"></div>
+ <div class="blob" style="width:140px;height:140px;background:var(--mint);bottom:120px;right:-40px;animation-delay:-6s"></div>
+ <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center;margin-top:40px">
+  <div class="hero-mark">${LOGO(84)}</div>
+  <div class="wordmark">SEZIM</div>
+  <p style="font-family:var(--display);font-size:19px;line-height:1.4;max-width:260px">Өзіңді түсін.<br>Эмоцияңды таны.</p>
+  <p class="muted small" style="max-width:290px">5–11 сынып оқушыларына көңіл күйді бақылауға, өзін-өзі қолдауға және мектеп психологымен байланысуға арналған қосымша.</p>
+ </div>
+ <div style="position:relative" class="stack">
+  <button class="btn btn-primary btn-block" data-go="auth">Бастау</button>
+  <button class="btn btn-ghost btn-block small" data-go="adminLogin">Психолог ретінде кіру</button>
+ </div></div>`};
+
+V.auth={html:(d,p)=>{const reg=(S.tab.auth||'login')==='reg';return `
+ <div class="row" style="gap:10px;margin-top:6px"><button class="iconbtn" data-act="back" aria-label="Артқа">←</button><div class="logo">${LOGO(30)}SEZIM</div></div>
+ <div class="stack-sm"><h1 style="font-size:24px">${reg?'Тіркелу':'Қош келдің!'}</h1><p class="muted">${reg?'Жеке профиліңді жаса. Деректерің тек өзіңе көрінеді.':'Жеке профиліңе кір.'}</p></div>
+ <div class="seg"><button class="${!reg?'on':''}" data-act="authTab" data-v="login">Кіру</button><button class="${reg?'on':''}" data-act="authTab" data-v="reg">Тіркелу</button></div>
+ ${reg?`<form id="regForm" class="stack" novalidate>
+  <div class="field"><label for="r_name">Аты-жөні</label><input class="input" id="r_name" autocomplete="name" placeholder="Мысалы: Әлия Серікқызы"><div class="err"></div></div>
+  <div class="row" style="align-items:flex-start">
+   <div class="field" style="flex:1"><label for="r_class">Сыныбы</label><select class="input" id="r_class"><option value="">Таңда</option>${[5,6,7,8,9,10,11].map(n=>`<option>${n}</option>`).join('')}</select><div class="err"></div></div>
+   <div class="field" style="flex:1"><label for="r_letter">Литер</label><select class="input" id="r_letter">${['А','Ә','Б','В','Г','Д','Е'].map(l=>`<option>${l}</option>`).join('')}</select></div>
+  </div>
+  <div class="field"><label for="r_school">Мектебі</label><input class="input" id="r_school" placeholder="Мысалы: №148 мектеп-гимназия"><div class="err"></div></div>
+  <div class="field"><label for="r_email">Электрондық пошта немесе логин</label><input class="input" id="r_email" autocomplete="username" autocapitalize="off" placeholder="aliya@mail.kz немесе aliya_7a"><div class="err"></div></div>
+  <div class="field"><label for="r_pw">Құпиясөз</label><input class="input" id="r_pw" type="password" autocomplete="new-password" placeholder="Кемінде 8 таңба, әріп пен сан"><div class="err"></div></div>
+  <div class="field"><label for="r_pw2">Құпиясөзді қайтала</label><input class="input" id="r_pw2" type="password" autocomplete="new-password"><div class="err"></div></div>
+  <div class="card flat stack" style="padding:14px">
+   <label class="check"><input type="checkbox" id="r_c1"><span><a href="#" class="link" data-act="openPrivacy">Құпиялылық саясатымен</a> таныстым және келісемін.</span></label>
+   <label class="check"><input type="checkbox" id="r_c2"><span>Ата-анам немесе заңды өкілім менің деректерімді осы қосымшада өңдеуге келісім берді.</span></label>
+   <div class="err" id="r_cerr"></div>
+  </div>
+  <button class="btn btn-primary btn-block" type="submit">Тіркелу</button>
+ </form>`:`<form id="loginForm" class="stack" novalidate>
+  <div class="field"><label for="l_email">Электрондық пошта немесе логин</label><input class="input" id="l_email" autocomplete="username" autocapitalize="off"><div class="err"></div></div>
+  <div class="field"><label for="l_pw">Құпиясөз</label><input class="input" id="l_pw" type="password" autocomplete="current-password"><div class="err"></div></div>
+  <div class="err" id="l_err"></div>
+  <button class="btn btn-primary btn-block" type="submit">Кіру</button>
+  <div class="row" style="gap:10px"><div class="divider" style="flex:1"></div><span class="small muted">немесе</span><div class="divider" style="flex:1"></div></div>
+  <button class="btn btn-soft btn-block" type="button" data-act="demo">✨ Демо-аккаунтпен көру</button>
+  <p class="small muted" style="text-align:center">Демо-аккаунтта 3 апталық үлгі жазбалар бар.</p>
+ </form>`}
+ <p class="small muted" style="text-align:center">🔒 Құпиясөз шифрланған (PBKDF2) түрде сақталады.</p>`}};
+
+V.home={auth:true,nav:'home',load:async()=>{const m=await Repo.moods();const pr=await Repo.promises();return {moods:m,today:m.filter(e=>e.day===dayKey()),qi:await Repo.todayQuote(),ms:await Repo.motState(),pr:pr.find(p=>p.day===dayKey())}},html:d=>{
+ const main=d.today.find(e=>e.is_main);const u=S.user;const hr=new Date().getHours();
+ const greet=hr<12?'Қайырлы таң':hr<18?'Қайырлы күн':'Қайырлы кеш';
+ const tiles=[
+  ['mood','📔','Көңіл күйім',d.today.length?`Бүгін: ${d.today.length} жазба`:'Бүгін әлі белгіленбеді','--sky'],
+  ['world','🌈','Эмоция әлемі','10 эмоция және тапсырма','--lilac'],
+  ['calm','🧘','Өзімді тыныштандырамын','Тыныс алу, 5–4–3–2–1','--mint'],
+  ['strengths','⭐','Менің күшті жақтарым','Жеке күнделік','--peach'],
+  ['psych','💬','Психолог көмегі','Кездесу, қолдау','--rose'],
+  ['growth','📈','Өсу динамикасы','Апта, ай, күнтізбе','--teal']];
+ return `<div class="row between"><div class="logo">${LOGO(32)}SEZIM</div><div class="row" style="gap:8px"><button class="btn btn-line" style="min-height:42px;padding:0 14px;font-size:14px" data-act="logout">⎋ Шығу</button><button data-tab="profile" aria-label="Профиль">${avatarHTML(u)}</button></div></div>
+ <div class="stack-sm"><p class="muted small" style="font-weight:700">${greet} 👋</p><h1 style="font-size:25px">Сәлем, ${esc(firstName(u.full_name))}!</h1></div>
+ ${motCard(d)}
+ <div class="card stack">
+  ${main?`<div class="row" style="background:var(--surface-2);border-radius:16px;padding:10px 12px"><span style="font-size:24px">${EM[main.emotion].e}</span><div style="flex:1"><div class="small muted" style="font-weight:700">Бүгінгі негізгі бағалау</div><b>${EM[main.emotion].t} · ${main.mood_level}/5</b></div><span class="pill done">Сақталды</span></div>`:''}
+  <h2 style="font-size:18px">${main?'Тағы белгілегің келе ме?':'Бүгін көңіл күйің қалай?'}</h2>
+  ${emoPicker(S.draft.emo,'home')}
+  <div class="stack-sm" ${S.draft.emo?'':'hidden'} id="homeLvl"><span class="label">Деңгейі 1–5</span>${lvlPicker(S.draft.lvl,'home')}</div>
+  <button class="btn btn-primary btn-block" data-act="quickSave" ${S.draft.emo&&S.draft.lvl?'':'disabled'}>Сақтау</button>
+ </div>
+ <div class="row between"><h2 style="font-size:18px">Бөлімдер</h2></div>
+ <div class="tiles">${tiles.map(([k,i,t,s,c])=>`<button class="tile" style="background:var(${c})" data-go="${k}"><span class="ic">${i}</span><b>${t}</b><span>${s}</span></button>`).join('')}</div>
+ ${disclaimer}`}};
+
+function motCard(d){const q=QUOTES[d.qi];const st=d.ms[d.qi]||{};const favN=Object.values(d.ms).filter(x=>x.favorite).length;
+ return `<div class="card stack mot" style="background:var(--lilac);box-shadow:none">
+  <div class="row between"><span class="label" style="color:var(--chip-ink);opacity:.75;white-space:nowrap">✨ Бүгінгі мотивация</span><button class="link small" style="white-space:nowrap" data-go="motivation">Таңдаулыларым${favN?' ('+favN+')':''} →</button></div>
+  <p class="quote" id="motQ">«${q}»</p>
+  <div class="stack-sm"><span class="small" style="font-weight:700;color:var(--chip-ink)">Бұл сөз көңіл күйіңе қалай әсер етті?</span>
+   <div class="row" style="gap:6px;flex-wrap:wrap">${EFFECTS.map(([k,e,t])=>`<button class="chip eff ${st.effect===k?'on':''}" data-act="motEffect" data-v="${k}" aria-pressed="${st.effect===k}">${e} ${t}</button>`).join('')}</div></div>
+  <div class="row" style="gap:8px;flex-wrap:wrap">
+   <button class="btn btn-line mbtn ${st.liked?'on':''}" data-act="motLike" aria-pressed="${!!st.liked}">${st.liked?'❤️ Ұнады':'🤍 Маған ұнады'}</button>
+   <button class="btn btn-line mbtn ${st.favorite?'on':''}" data-act="motFav" aria-pressed="${!!st.favorite}">${st.favorite?'⭐ Сақталды':'☆ Таңдаулыларыма сақтау'}</button>
+   <button class="btn btn-primary mbtn" data-act="motNext">Тағы бір мотивация ✨</button>
+  </div>
+  ${d.pr?`<div class="promise row" style="align-items:flex-start"><span style="font-size:22px">🤝</span><div style="flex:1;min-width:0"><div class="small muted" style="font-weight:800">Бүгін өзіме беретін уәдем</div><p style="font-weight:700;overflow-wrap:anywhere;${d.pr.done?'text-decoration:line-through;opacity:.6':''}">${esc(d.pr.content)}</p><div class="row" style="gap:12px;margin-top:8px"><button class="chip eff ${d.pr.done?'on':''}" data-act="promiseDone" data-id="${d.pr.id}">${d.pr.done?'✓ Орындалды':'Орындадым'}</button><button class="link small" data-act="promiseSheet">Өзгерту</button></div></div></div>`
+  :`<button class="btn btn-soft btn-block" data-act="promiseSheet">🤝 Бүгін өзіме беретін уәдем</button>`}
+ </div>`}
+
+V.motivation={auth:true,nav:'home',load:async()=>({ms:await Repo.motState(),pr:await Repo.promises()}),html:d=>{
+ const tab=S.tab.mot||'fav';const favs=Object.values(d.ms).filter(x=>x.favorite).sort((a,b)=>b.updated_at.localeCompare(a.updated_at));const done=d.pr.filter(p=>p.done).length;
+ return `${topbar('Мотивация')}
+ <div class="seg"><button class="${tab==='fav'?'on':''}" data-act="motTab" data-v="fav">⭐ Таңдаулылар (${favs.length})</button><button class="${tab==='pr'?'on':''}" data-act="motTab" data-v="pr">🤝 Уәделерім (${d.pr.length})</button></div>
+ ${tab==='fav'?(favs.length?`<div class="stack-sm">${favs.map(f=>`<div class="item" style="background:var(--lilac);box-shadow:none"><div class="body stack-sm"><p class="quote" style="font-size:17px">«${QUOTES[f.quote_id]}»</p><div class="row small" style="gap:12px;flex-wrap:wrap;color:var(--chip-ink);font-weight:700">${f.liked?'<span>❤️ Ұнады</span>':''}${f.effect?`<span>${EFF[f.effect][0]} ${EFF[f.effect][1]}</span>`:''}</div></div><button class="iconbtn" style="width:38px;height:38px;box-shadow:none" data-act="unfav" data-q="${f.quote_id}" aria-label="Таңдаулылардан алып тастау">⭐</button></div>`).join('')}</div>`
+  :`<div class="card empty"><span class="big">⭐</span><b>Таңдаулы сөз әзірге жоқ</b><p class="small muted">Басты беттегі «Таңдаулыларыма сақтау» батырмасын бассаң, сөз осында сақталады.</p><button class="btn btn-soft" data-tab="home">Басты бетке өту</button></div>`)
+ :(d.pr.length?`<div class="card row" style="background:var(--mint);box-shadow:none;color:var(--chip-ink)"><span style="font-size:30px">🏅</span><div><b style="font-family:var(--display);font-size:17px">${done} / ${d.pr.length}</b><div class="small">уәде орындалды. Әр орындалған уәде — өзіңе деген сенім.</div></div></div>
+  <div class="stack-sm">${d.pr.map(p=>`<div class="item"><div class="body"><span class="small muted" style="font-weight:700">${fmtDay(p.day)}</span><p style="font-weight:700;${p.done?'text-decoration:line-through;opacity:.6':''}">${esc(p.content)}</p></div><button class="chip eff ${p.done?'on':''}" data-act="promiseDone" data-id="${p.id}">${p.done?'✓':'Орындадым'}</button><button class="iconbtn" style="width:34px;height:34px;box-shadow:none;background:var(--surface-2)" data-act="delPromise" data-id="${p.id}" aria-label="Жою">🗑</button></div>`).join('')}</div>`
+  :`<div class="card empty"><span class="big">🤝</span><b>Әзірге уәде жоқ</b><p class="small muted">Басты беттегі «Бүгін өзіме беретін уәдем» батырмасы арқылы өзіңе шағын уәде бер.</p><button class="btn btn-soft" data-tab="home">Басты бетке өту</button></div>`)}`}};
+
+V.mood={auth:true,nav:'mood',load:async()=>({moods:await Repo.moods()}),html:d=>{
+ const today=d.moods.filter(e=>e.day===dayKey());const main=today.find(e=>e.is_main);
+ const groups={};d.moods.forEach(e=>(groups[e.day]=groups[e.day]||[]).push(e));
+ const days=Object.keys(groups).sort().reverse();const showN=S.tab.moodMore?days.length:5;
+ return `${topbar('Көңіл күйім',false)}
+ <div class="card" style="background:var(--sky);box-shadow:none"><div class="row"><span style="font-size:34px">${main?EM[main.emotion].e:'📝'}</span><div style="flex:1;color:var(--chip-ink)"><div class="small" style="font-weight:800;opacity:.7">Бүгінгі негізгі бағалау</div><b style="font-family:var(--display);font-size:17px">${main?EM[main.emotion].t+' · '+main.mood_level+'/5':'Әлі жоқ'}</b><div class="small" style="opacity:.75">${main?(today.length>1?'Барлығы '+today.length+' жазба · ⋯ арқылы негізгіні ауыстыр':'Күннің бірінші жазбасы негізгі болып саналады'):'Төмендегі формамен белгіле'}</div></div></div></div>
+ <form id="moodForm" class="card stack" novalidate>
+  <span class="label">1. Эмоцияны таңда</span>${emoPicker(S.draft.emo,'mood')}
+  <span class="label">2. Деңгейі</span>${lvlPicker(S.draft.lvl,'mood')}
+  <div class="field"><label for="m_note">3. Бүгін не себепті осылай сезіндім?</label><textarea class="input" id="m_note" maxlength="500" placeholder="Қысқаша жаз… (міндетті емес)">${esc(S.draft.note||'')}</textarea><div class="row between small muted"><span>📅 ${fmtDay(dayKey())}, ${fmtTime(nowISO())} — автоматты сақталады</span><span id="m_cnt">${(S.draft.note||'').length}/500</span></div></div>
+  <div class="err" id="m_err"></div>
+  <button class="btn btn-primary btn-block" type="submit">Жазбаны сақтау</button>
+ </form>
+ <div class="row between"><h2 style="font-size:18px">Бұрынғы жазбалар</h2><button class="link small" data-go="growth">Динамика →</button></div>
+ ${days.length?days.slice(0,showN).map(k=>`<div class="stack-sm"><span class="label">${fmtDay(k)}</span>${groups[k].map(moodItem).join('')}</div>`).join('')+(days.length>showN?`<button class="btn btn-line btn-block" data-act="moodMore">Тағы көрсету (${days.length-showN} күн)</button>`:''):`<div class="card empty"><span class="big">🌱</span><b>Әзірге жазба жоқ</b><p class="small muted">Алғашқы көңіл күйіңді жоғарыда белгіле — ол осында пайда болады.</p></div>`}`},
+ mount:()=>{const t=$('#m_note');t&&t.addEventListener('input',()=>{S.draft.note=t.value;$('#m_cnt').textContent=t.value.length+'/500'})}};
+
+V.world={auth:true,nav:'home',html:()=>`${topbar('Эмоция әлемі')}
+ <p class="muted">Эмоцияны тану — өзіңді түсінудің алғашқы қадамы. Карточканы ашып, көбірек біл.</p>
+ <button class="card row" style="text-align:left;background:var(--accent);color:var(--accent-ink);box-shadow:none" data-act="quizStart"><span style="font-size:34px">🧩</span><div style="flex:1"><b style="font-family:var(--display);font-size:16px">Мен қазір не сезіп тұрмын?</b><div class="small" style="opacity:.85">Жағдаятты оқып, эмоцияны таңда · ${QUIZ.length} сұрақ</div></div><span>→</span></button>
+ <div class="wgrid">${WORLD.map(w=>`<button class="wcard" style="background:${w.c}" data-act="openEmotion" data-k="${w.k}"><span class="e">${w.e}</span><b>${w.t}</b><span>${w.s}</span></button>`).join('')}</div>`};
+
+V.quiz={auth:true,nav:'home',html:()=>{const q=S.quiz;
+ if(q.i>=QUIZ.length)return `${topbar('Тапсырма')}<div class="card empty" style="padding:36px 18px"><span class="big">🎉</span><h2>Жарайсың!</h2><p class="muted">Сен ${QUIZ.length} жағдаяттың ${q.score}-інде көп адамдар сезінетін эмоцияны таптың.</p><p class="small muted">Есіңде болсын: бір жағдайда әр адам әртүрлі сезінуі мүмкін — бұл қалыпты.</p></div><button class="btn btn-primary btn-block" data-act="quizStart">Қайта бастау</button><button class="btn btn-line btn-block" data-go="world">Эмоция әлеміне оралу</button>`;
+ const it=QUIZ[q.i];
+ return `${topbar('Мен қазір не сезіп тұрмын?')}
+ <div class="stack-sm"><div class="row between small muted"><span>${q.i+1} / ${QUIZ.length}</span><span>⭐ ${q.score}</span></div><div class="pbar"><i style="width:${(q.i)/QUIZ.length*100}%"></i></div></div>
+ <div class="card" style="background:var(--lilac);box-shadow:none"><p class="label" style="color:var(--chip-ink);opacity:.6">Жағдаят</p><p style="font-family:var(--display);font-size:17px;line-height:1.45;color:var(--chip-ink);margin-top:6px">${it.q}</p></div>
+ <p style="font-weight:700">Бұл жағдайда адам не сезінуі мүмкін?</p>
+ <div class="stack-sm">${it.o.map(k=>{let c='';if(q.picked){if(k===it.a)c='right';else if(k===q.picked)c='wrong'}return `<button class="opt ${c}" data-act="quizPick" data-k="${k}" ${q.picked?'disabled':''}><span style="font-size:24px">${WK[k].e}</span>${WK[k].t}</button>`}).join('')}</div>
+ ${q.picked?`<div class="note">${q.picked===it.a?'✅ Иә! ':'💡 '}${q.picked===it.a?'':'Көп адам мұнда <b>'+WK[it.a].t.toLowerCase()+'</b> сезінеді. '}${WK[it.a].help}</div><button class="btn btn-primary btn-block" data-act="quizNext">${q.i+1<QUIZ.length?'Келесі':'Нәтижені көру'}</button>`:''}`}};
+
+V.calm={auth:true,nav:'calm',load:async()=>({ex:(await DB.all('exercises'))}),html:d=>{const ex=d.ex.length?d.ex:EXERCISES;const go={breathing:'breath',grounding:'ground',relax:'relax'};const meta=Object.fromEntries(EXERCISES.map(e=>[e.category,e]));
+ return `${topbar('Өзімді тыныштандырамын',false)}
+ <p class="muted">Қысқа жаттығулар толқуды басуға, назарды жинауға және денені босаңсытуға көмектеседі.</p>
+ <div class="stack">${ex.map(e=>`<button class="card row" style="text-align:left;gap:14px" data-go="${go[e.category]}"><span style="font-size:30px;width:58px;height:58px;border-radius:18px;background:var(${meta[e.category].tint});display:grid;place-items:center;flex:none">${meta[e.category].e}</span><div style="flex:1"><b style="font-family:var(--display);font-size:16px">${esc(e.title)}</b><p class="small muted">${esc(e.description)}</p><span class="small" style="font-weight:800;color:var(--accent)">≈ ${e.duration} мин</span></div><span class="muted">›</span></button>`).join('')}</div>
+ <div class="note">💡 Көңіл күйің төмен болса, алдымен «Тыныс алу» жаттығуынан баста. Жаттығудан кейін өз жағдайыңды қайта бағалап көр.</div>`}};
+
+V.breath={auth:true,nav:'calm',html:()=>`${topbar('Тыныс алу')}
+ <p class="muted" style="text-align:center">Шеңбер үлкейгенде — дем ал, кішірейгенде — дем шығар.</p>
+ <div class="breath-wrap"><div class="ring"></div><div class="circle" id="circle"><span id="cnum">●</span></div></div>
+ <div class="phase" id="phase">Дайынсың ба?</div>
+ <p class="small muted" style="text-align:center" id="cycles">Ұсынылады: 5 цикл (≈ 1 минут)</p>
+ <div class="row"><button class="btn btn-primary" style="flex:1" id="bStart" data-act="breathStart">▶ Бастау</button><button class="btn btn-line" style="flex:1" id="bStop" data-act="breathStop" disabled>■ Тоқтату</button></div>`,
+ mount:()=>{S.breath={on:false,n:0}}};
+
+V.ground={auth:true,nav:'calm',html:()=>{const i=S.ground;
+ if(i>=GROUND.length)return `${topbar('5–4–3–2–1')}${afterExercise()}`;
+ const g=GROUND[i];const ticked=S.gticks||0;
+ return `${topbar('5–4–3–2–1')}
+ <div class="stack-sm"><div class="row between small muted"><span>${i+1}-қадам / 5</span></div><div class="pbar"><i style="width:${i/5*100}%"></i></div></div>
+ <div class="gstep stack" style="background:${g.c};color:var(--on-pastel)"><div style="font-size:40px">${g.e}</div><div class="gnum">${g.n}</div><h2 style="font-size:22px">${g.t}</h2><p style="max-width:300px;margin:0 auto">${g.d}</p>
+ <div class="ticks">${Array.from({length:g.n},(_,k)=>`<button class="tick ${k<ticked?'on':''}" data-act="gTick" data-k="${k}" aria-label="${k+1}">${k<ticked?'✓':k+1}</button>`).join('')}</div><p class="small" style="opacity:.7">Әр байқаған нәрсеңе бір дөңгелекті бас</p></div>
+ <div class="row">${i>0?`<button class="btn btn-line" style="flex:1" data-act="gPrev">← Артқа</button>`:''}<button class="btn btn-primary" style="flex:2" data-act="gNext">${i<4?'Келесі қадам':'Аяқтау'}</button></div>`}};
+
+V.relax={auth:true,nav:'calm',html:()=>{const r=S.relax;
+ if(r.i>=RELAX.length)return `${topbar('Босаңсу')}${afterExercise()}`;
+ const s=RELAX[r.i];
+ return `${topbar('Босаңсу')}
+ <div class="stack-sm"><div class="row between small muted"><span>${r.i+1} / ${RELAX.length}</span><span>${r.paused?'Кідіртілді':'Әр қадам ≈ 15 секунд'}</span></div><div class="pbar"><i style="width:${r.i/RELAX.length*100}%"></i></div></div>
+ <div class="card stack" style="text-align:center;padding:30px 20px;background:var(--lilac);box-shadow:none;color:var(--chip-ink)"><div style="font-size:52px">${s.e}</div><h2>${s.t}</h2><p style="font-size:16px;line-height:1.55">${s.d}</p><div class="pbar" style="background:rgba(255,255,255,.6)"><i id="rbar" style="width:0%;transition:width 15s linear"></i></div></div>
+ <div class="row"><button class="btn btn-line" style="flex:1" data-act="rPause">${r.paused?'▶ Жалғастыру':'❚❚ Кідірту'}</button><button class="btn btn-primary" style="flex:1" data-act="rNext">Келесі →</button></div>`},
+ mount:()=>{const r=S.relax;if(r.i<RELAX.length&&!r.paused){requestAnimationFrame(()=>{const b=$('#rbar');if(b)b.style.width='100%'});S.timers.push(setTimeout(()=>{S.relax.i++;rerender()},15000))}}};
+
+function afterExercise(){return `<div class="card empty" style="padding:30px 18px"><span class="big">🌿</span><h2>Жарайсың!</h2><p class="muted">Жаттығуды аяқтадың. Қазір өзіңді қалай сезінесің?</p></div>
+ <div class="card stack">${emoPicker(null,'after')}<p class="small muted" style="text-align:center">Эмоцияны таңдасаң, «Көңіл күйім» бөліміне өтесің</p></div>
+ <button class="btn btn-line btn-block" data-go="calm">Жаттығуларға оралу</button>`}
+
+V.strengths={auth:true,nav:'home',load:async()=>({j:await Repo.journal()}),html:d=>{
+ const cat=S.tab.str||'qualities';const c=SC[cat];const list=d.j.filter(x=>x.category===cat);
+ const byDay={};d.j.forEach(x=>{const k=dayKey(x.created_at);(byDay[k]=byDay[k]||[]).push(x)});
+ return `${topbar('Менің күшті жақтарым')}
+ <div class="row" style="overflow-x:auto;gap:8px;padding-bottom:4px;margin-inline:-18px;padding-inline:18px">${STR_CATS.map(s=>`<button class="chip" style="padding:9px 14px;font-size:13px;flex:none;background:${s.k===cat?'var(--accent)':'var(--surface)'};color:${s.k===cat?'var(--accent-ink)':'var(--ink)'};box-shadow:var(--shadow)" data-act="strTab" data-v="${s.k}">${s.e} ${s.t}</button>`).join('')}</div>
+ <form id="strForm" class="card stack" style="background:var(--peach);box-shadow:none" novalidate>
+  <div class="row"><span style="font-size:28px">${c.e}</span><h2 style="font-size:17px;color:var(--chip-ink)">${c.t}</h2></div>
+  <textarea class="input" id="s_text" maxlength="600" placeholder="${c.p}"></textarea>
+  <div class="err" id="s_err"></div>
+  <button class="btn btn-primary btn-block" type="submit">Сақтау</button>
+ </form>
+ <h2 style="font-size:17px">Жазбаларым · ${c.t}</h2>
+ ${list.length?`<div class="stack-sm">${list.map(j=>`<div class="item"><div class="body"><p>${esc(j.content)}</p><p class="small muted" style="margin-top:4px">${fmtDT(j.created_at)}</p></div><button class="iconbtn" style="width:34px;height:34px;box-shadow:none;background:var(--surface-2)" data-act="delJournal" data-id="${j.id}" aria-label="Жою">🗑</button></div>`).join('')}</div>`:`<div class="card empty"><span class="big">${c.e}</span><b>Бұл бөлімде әзірге жазба жоқ</b><p class="small muted">Бір сөйлемнен баста — кішкентай қадамның да маңызы зор.</p></div>`}
+ <div class="card stack"><h2 style="font-size:17px">Күнтізбе</h2><p class="small muted">Нүктелі күнді басып, сол күнгі жазбаларды көр.</p>${calendar('str',k=>byDay[k]?{cls:'dot'}:null)}</div>`}};
+
+V.psych={auth:true,nav:'psych',load:async()=>({r:await Repo.requests()}),html:d=>`${topbar('Психолог көмегі',false)}
+ <div class="card row" style="background:var(--rose);box-shadow:none;color:var(--chip-ink);align-items:flex-start"><span style="font-size:30px">🤝</span><p class="small" style="line-height:1.5">Мектеп психологы сенің көңіл күй жазбаларың мен күнделігіңді <b>көрмейді</b>. Маманға тек сен өз келісіміңмен жіберген өтініш қана жетеді.</p></div>
+ <div class="stack">
+  <button class="card row" style="text-align:left;gap:14px" data-go="psychMeet"><span style="font-size:30px;width:58px;height:58px;border-radius:18px;background:var(--sky);display:grid;place-items:center;flex:none">📅</span><div style="flex:1"><b style="font-family:var(--display);font-size:16px">Кездесуге өтініш</b><p class="small muted">Психологпен жеке әңгімелесу уақытын таңда</p></div><span class="muted">›</span></button>
+  <button class="card row" style="text-align:left;gap:14px" data-go="psychSupport"><span style="font-size:30px;width:58px;height:58px;border-radius:18px;background:var(--lilac);display:grid;place-items:center;flex:none">💌</span><div style="flex:1"><b style="font-family:var(--display);font-size:16px">Қолдау сұрау</b><p class="small muted">Не мазалайтынын қысқаша жаз</p></div><span class="muted">›</span></button>
+ </div>
+ <div class="note">📞 Шұғыл жағдайда: <b>112</b>. Балалар мен жасөспірімдерге арналған сенім телефоны: <b>150</b> (тегін).</div>
+ <h2 style="font-size:17px">Менің өтініштерім</h2>
+ ${d.r.length?`<div class="stack-sm">${d.r.map(r=>`<div class="item"><div class="em" style="background:${r.request_type==='meeting'?'var(--sky)':'var(--lilac)'}">${r.request_type==='meeting'?'📅':'💌'}</div><div class="body stack-sm" style="gap:3px"><div class="row between"><b>${r.request_type==='meeting'?'Кездесу':'Қолдау'}</b><span class="pill ${r.status}">${STATUS[r.status]}</span></div>${r.category?`<span class="small muted">${esc(r.category)}</span>`:''}${r.preferred_date?`<span class="small muted">🗓 ${fmtDay(r.preferred_date)} · ${esc(r.preferred_time||'')}</span>`:''}<p class="small">${esc(r.message)}</p><span class="small muted">${fmtDT(r.created_at)}</span></div></div>`).join('')}</div>`:`<div class="card empty"><span class="big">📭</span><b>Әзірге өтініш жоқ</b><p class="small muted">Көмек керек болса, жоғарыдағы батырмалардың бірін таңда.</p></div>`}`};
+
+V.psychMeet={auth:true,nav:'psych',html:()=>{const u=S.user;const t=dayKey();return `${topbar('Кездесуге өтініш')}
+ <form id="meetForm" class="stack" novalidate>
+  <div class="field"><label for="p_name">Аты-жөнің</label><input class="input" id="p_name" value="${esc(u.full_name)}"><div class="err"></div></div>
+  <div class="field"><label for="p_class">Сыныбың</label><input class="input" id="p_class" value="${esc(u.class)}"><div class="err"></div></div>
+  <div class="row" style="align-items:flex-start"><div class="field" style="flex:1"><label for="p_date">Қалаған күн</label><input class="input" id="p_date" type="date" min="${t}"><div class="err"></div></div>
+  <div class="field" style="flex:1"><label for="p_time">Қолайлы уақыт</label><select class="input" id="p_time"><option value="">Таңда</option>${TIMES.map(x=>`<option>${x}</option>`).join('')}</select><div class="err"></div></div></div>
+  <div class="field"><label for="p_msg">Қысқаша хабарлама</label><textarea class="input" id="p_msg" maxlength="600" placeholder="Неге кездескің келетінін қысқаша жаз"></textarea><div class="err"></div></div>
+  <label class="check card flat" style="padding:14px"><input type="checkbox" id="p_ok"><span>Осы өтінішті (аты-жөнім, сыныбым, хабарламам) мектеп психологына жіберуге келісемін.</span></label><div class="err" id="p_okerr"></div>
+  <button class="btn btn-primary btn-block" type="submit">Өтінішті жіберу</button>
+ </form>`}};
+
+V.psychSupport={auth:true,nav:'psych',html:()=>`${topbar('Қолдау сұрау')}
+ <form id="supForm" class="stack" novalidate>
+  <span class="label">Қандай мәселе бойынша көмек керек?</span>
+  <div class="stack-sm" role="radiogroup">${REQ_CATS.map((c,i)=>`<label class="opt" style="cursor:pointer"><input type="radio" name="cat" value="${esc(c)}" style="accent-color:var(--accent);width:18px;height:18px"> ${['🌧️','🏫','👫','🏠','🪞','💭'][i]} ${c}</label>`).join('')}</div><div class="err" id="sp_caterr"></div>
+  <div class="field"><label for="sp_msg">Қысқаша хабарлама</label><textarea class="input" id="sp_msg" maxlength="800" placeholder="Не мазалайды? Өзіңе ыңғайлы көлемде жаз."></textarea><div class="err"></div></div>
+  <label class="check card flat" style="padding:14px"><input type="checkbox" id="sp_ok"><span>Осы өтінішті мектеп психологына жіберуге келісемін.</span></label><div class="err" id="sp_okerr"></div>
+  <button class="btn btn-primary btn-block" type="submit">Өтінішті жіберу</button>
+ </form>`};
+
+V.psychDone={auth:true,nav:'psych',html:(d,p)=>`<div class="card empty" style="padding:40px 20px;margin-top:30px"><span class="big" style="font-size:64px">💜</span><h2>Өтінішіңіз қабылданды</h2><p class="muted">Мектеп психологы сізбен байланысады.</p></div>
+ ${p.risk?`<div class="safety"><b>Маңызды</b><p class="small">Егер қазір қауіпті сезінсең, күтпе — қасыңдағы ересек адамға айт немесе <b>112</b> не <b>150</b> нөміріне қоңырау шал.</p></div>`:''}
+ <button class="btn btn-primary btn-block" data-act="toPsych">Өтініштерімді көру</button><button class="btn btn-line btn-block" data-go="breath">Тыныс алу жаттығуы</button>`};
+
+V.growth={auth:true,nav:'home',load:async()=>({m:await Repo.moods()}),html:d=>{
+ const per=S.tab.growth||'week';const n=per==='week'?7:30;
+ const days=[];for(let i=n-1;i>=0;i--)days.push(dayKey(Date.now()-i*864e5));
+ const inP=d.m.filter(e=>e.day>=days[0]);
+ const byDay={};d.m.forEach(e=>(byDay[e.day]=byDay[e.day]||[]).push(e));
+ const pts=days.map((k,i)=>{const es=byDay[k];if(!es)return null;const main=es.find(e=>e.is_main)||es[0];return {i,v:main.mood_level,e:main.emotion}});
+ const avg=inP.length?(inP.reduce((s,e)=>s+e.mood_level,0)/inP.length).toFixed(1):'—';
+ const freq=EMO.map(x=>({...x,n:inP.filter(e=>e.emotion===x.k).length})).sort((a,b)=>b.n-a.n);const maxF=Math.max(1,...freq.map(f=>f.n));
+ const logged=days.filter(k=>byDay[k]).length;
+ // chart
+ const W=330,H=170,L=26,R=12,T=12,B=26,w=W-L-R,h=H-T-B;
+ const X=i=>L+(n===1?w/2:i*w/(n-1)),Y=v=>T+(5-v)/4*h;
+ const valid=pts.filter(Boolean);
+ const line=valid.map((p,j)=>(j?'L':'M')+X(p.i).toFixed(1)+' '+Y(p.v).toFixed(1)).join(' ');
+ const area=valid.length>1?line+` L${X(valid[valid.length-1].i).toFixed(1)} ${T+h} L${X(valid[0].i).toFixed(1)} ${T+h} Z`:'';
+ const xl=days.map((k,i)=>{const dt=new Date(k+'T12:00');if(per==='week')return `<text x="${X(i)}" y="${H-8}" text-anchor="middle">${WD[(dt.getDay()+6)%7]}</text>`;return (i%5===0||i===n-1)?`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${dt.getDate()}</text>`:''}).join('');
+ const chart=valid.length?`<svg class="chart" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Көңіл күй деңгейінің графигі">
+  <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".28"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>
+  ${[1,2,3,4,5].map(v=>`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-dasharray="${v===1?'0':'3 4'}"/><text x="${L-10}" y="${Y(v)+3.5}" text-anchor="middle">${v}</text>`).join('')}
+  ${area?`<path d="${area}" fill="url(#ga)"/>`:''}<path d="${line}" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  ${valid.map((p,j)=>`<circle cx="${X(p.i)}" cy="${Y(p.v)}" r="${j===valid.length-1?5:3.2}" fill="${j===valid.length-1?'var(--accent)':'var(--surface)'}" stroke="var(--accent)" stroke-width="2"/>`).join('')}
+  ${xl}</svg>`:`<div class="empty"><span class="big">📈</span><p class="small muted">Бұл кезеңде жазба жоқ. Көңіл күйіңді белгілей бастасаң, график осында пайда болады.</p></div>`;
+ return `${topbar('Өсу динамикасы')}
+ <div class="seg"><button class="${per==='week'?'on':''}" data-act="growthTab" data-v="week">Апта</button><button class="${per==='month'?'on':''}" data-act="growthTab" data-v="month">Ай</button></div>
+ <div class="stat3"><div class="stat"><b>${inP.length}</b><span>жазба</span></div><div class="stat"><b>${avg}</b><span>орташа деңгей</span></div><div class="stat"><b>${logged}/${n}</b><span>белгіленген күн</span></div></div>
+ <div class="card stack"><div class="row between"><h2 style="font-size:16px">Көңіл күй өзгерісі</h2><span class="small muted">күннің негізгі бағасы</span></div>${chart}</div>
+ <div class="card stack"><h2 style="font-size:16px">Эмоциялардың жиілігі</h2>${inP.length?freq.map(f=>`<div class="row" style="gap:10px"><span style="font-size:20px;width:26px">${f.e}</span><span class="small" style="width:72px;font-weight:700">${f.t}</span><div class="bar" style="flex:1"><i style="width:${f.n/maxF*100}%;background:${f.n?'var(--accent)':'transparent'}"></i></div><span class="small" style="width:22px;text-align:right;font-weight:800;font-variant-numeric:tabular-nums">${f.n}</span></div>`).join(''):'<p class="small muted">Деректер әлі жоқ.</p>'}</div>
+ <div class="card stack"><h2 style="font-size:16px">Күнтізбе</h2><p class="small muted">Күнді басып, сол күнгі жазбаларды көр.</p>${calendar('growth',k=>{const es=byDay[k];if(!es)return null;const m=es.find(e=>e.is_main)||es[0];return {cls:'has',bg:EM[m.emotion].c,e:EM[m.emotion].e}})}</div>
+ <p class="small muted" style="text-align:center">Статистика тек сен енгізген деректер негізінде құрылады. Бұл бөлім диагноз қоймайды және автоматты қорытынды жасамайды.</p>`}};
+
+V.profile={auth:true,nav:'profile',load:async()=>{const [m,j,r]=await Promise.all([Repo.moods(),Repo.journal(),Repo.requests()]);return {m:m.length,j:j.length,r:r.length}},html:d=>{const u=S.user;const st=S.settings;return `${topbar('Профиль',false)}
+ <div class="card stack" style="align-items:center;text-align:center">
+  <div style="position:relative"><span class="avatar" style="width:92px;height:92px;font-size:48px">${u.photo?`<img src="${u.photo}" alt="Профиль суреті">`:esc(u.avatar)}</span><button class="iconbtn" style="position:absolute;right:-4px;bottom:-4px;width:34px;height:34px;font-size:15px" data-act="avatarSheet" aria-label="Суретті өзгерту">✏️</button></div>
+  <div><h2 style="font-size:20px">${esc(u.full_name)}</h2><p class="muted">${esc(u.class)} сынып · ${esc(u.school)}</p><p class="small muted">${esc(u.email)}</p></div>
+  <div class="stat3" style="width:100%"><div class="stat" style="box-shadow:none;background:var(--surface-2)"><b>${d.m}</b><span>көңіл күй</span></div><div class="stat" style="box-shadow:none;background:var(--surface-2)"><b>${d.j}</b><span>күнделік</span></div><div class="stat" style="box-shadow:none;background:var(--surface-2)"><b>${d.r}</b><span>өтініш</span></div></div>
+ </div>
+ <span class="label">Жеке жазбалар</span>
+ <div class="menu">
+  <button data-go="mood"><span class="mi" style="background:var(--sky)">📔</span>Көңіл күй жазбаларым<span class="chev">›</span></button>
+  <button data-go="strengths"><span class="mi" style="background:var(--peach)">⭐</span>Күшті жақтар күнделігі<span class="chev">›</span></button>
+  <button data-go="growth"><span class="mi" style="background:var(--teal)">📈</span>Өсу динамикасы<span class="chev">›</span></button>
+  <button data-go="motivation"><span class="mi" style="background:var(--lilac)">✨</span>Таңдаулы сөздер мен уәделерім<span class="chev">›</span></button>
+ </div>
+ <span class="label">Баптаулар</span>
+ <div class="menu">
+  <button data-act="editProfile"><span class="mi" style="background:var(--lilac)">🪪</span>Деректерімді өзгерту<span class="chev">›</span></button>
+  <button data-act="toggleSet" data-k="bigText" role="switch" aria-checked="${!!st.bigText}"><span class="mi" style="background:var(--mint)">🔠</span>Үлкен қаріп<span class="switch ${st.bigText?'on':''}"></span></button>
+  <button data-act="toggleSet" data-k="calmMotion" role="switch" aria-checked="${!!st.calmMotion}"><span class="mi" style="background:var(--sky)">🌀</span>Анимацияны азайту<span class="switch ${st.calmMotion?'on':''}"></span></button>
+  <button data-act="changePw"><span class="mi" style="background:var(--peach)">🔑</span>Құпиясөзді өзгерту<span class="chev">›</span></button>
+ </div>
+ <span class="label">Қауіпсіздік</span>
+ <div class="menu">
+  <button data-go="privacy"><span class="mi" style="background:var(--rose)">🛡️</span>Құпиялылық саясаты<span class="chev">›</span></button>
+  <button data-go="adminLogin"><span class="mi" style="background:var(--surface-2)">🧑‍⚕️</span>Психолог панелі (мамандарға)<span class="chev">›</span></button>
+  <button data-act="deleteAccount" style="color:var(--bad)"><span class="mi" style="background:var(--bad-soft)">🗑</span>Аккаунтты және деректерді жою</button>
+ </div>
+ <button class="btn btn-line btn-block" data-act="logout">Аккаунттан шығу</button>
+ ${disclaimer}`}};
+
+V.privacy={html:()=>`${topbar('Құпиялылық саясаты')}
+ <div class="card prose stack">
+  <h3>1. Қандай деректер жиналады</h3><p>Аты-жөнің, сыныбың, мектебің, электрондық поштаң немесе логиніңе қоса, өзің енгізген көңіл күй жазбалары, күшті жақтар күнделігі және психологқа жіберген өтініштер.</p>
+  <h3>2. Деректер қайда сақталады</h3><p>Бұл нұсқада барлық деректер тек осы құрылғыдағы қорғалған дерекқорда сақталады. Құпиясөз ашық күйінде сақталмайды — тек шифрланған хеші (PBKDF2-SHA256) сақталады.</p>
+  <h3>3. Кім көре алады</h3><ul><li>Көңіл күй жазбаларың мен күнделігіңді <b>тек сен</b> көресің.</li><li>Басқа оқушылар сенің деректеріңді көре алмайды.</li><li>Мектеп психологы тек сен <b>келісім белгісін қойып</b> жіберген өтінішті көреді.</li></ul>
+  <h3>4. Кәмелетке толмағандар</h3><p>Қосымшаны пайдалану үшін ата-анаңның немесе заңды өкіліңнің келісімі қажет. Тіркелу кезінде бұл келісім белгіленеді және оның уақыты сақталады.</p>
+  <h3>5. Деректерді жою</h3><p>Профиль → «Аккаунтты және деректерді жою» арқылы барлық деректеріңді кез келген уақытта толық өшіре аласың.</p>
+  <h3>6. Маңызды ескерту</h3><p>SEZIM медициналық немесе психологиялық диагноз қоймайды және маманның көмегін алмастырмайды. Қиын жағдайда сенім артатын ересек адамға немесе мектеп психологына жүгін. Шұғыл көмек: 112, сенім телефоны: 150.</p>
+  <p class="small muted">Ақпаратты психологқа беру мектептің бекітілген тәртібіне сәйкес жүзеге асады.</p>
+ </div>`};
+
+V.adminLogin={html:()=>{const has=!!S.adminPin;return `${topbar('Психолог панелі')}
+ <div class="card stack" style="align-items:center;text-align:center"><span style="font-size:48px">🧑‍⚕️</span><h2 style="font-size:19px">${has?'PIN-кодты енгізіңіз':'PIN-код орнату'}</h2><p class="small muted">${has?'Бұл бөлім тек мектеп психологына арналған.':'Бірінші кіру: панельді қорғау үшін кемінде 6 саннан тұратын PIN ойлап табыңыз.'}</p></div>
+ <form id="pinForm" class="stack" novalidate>
+  <div class="field"><label for="a_pin">PIN-код</label><input class="input" id="a_pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12" style="text-align:center;font-size:22px;letter-spacing:.3em"><div class="err"></div></div>
+  ${has?'':`<div class="field"><label for="a_pin2">PIN-кодты қайталаңыз</label><input class="input" id="a_pin2" type="password" inputmode="numeric" autocomplete="off" maxlength="12" style="text-align:center;font-size:22px;letter-spacing:.3em"><div class="err"></div></div>`}
+  <button class="btn btn-primary btn-block" type="submit">${has?'Кіру':'Орнату және кіру'}</button>
+ </form>
+ <p class="small muted" style="text-align:center">Психолог оқушылардың көңіл күй жазбаларын және күнделігін көрмейді — тек оқушы келісіммен жіберген өтініштерді көреді.</p>`}};
+
+V.admin={admin:true,load:async()=>({r:await Repo.allRequests()}),html:d=>{const f=S.tab.admin||'all';const list=d.r.filter(r=>f==='all'||r.status===f);const cnt=s=>d.r.filter(r=>r.status===s).length;
+ return `${topbar('Өтініштер',true,`<button class="iconbtn" data-act="adminLogout" aria-label="Шығу">⎋</button>`)}
+ <div class="stat3"><div class="stat"><b>${cnt('new')}</b><span>жаңа</span></div><div class="stat"><b>${cnt('progress')}</b><span>қаралуда</span></div><div class="stat"><b>${cnt('done')}</b><span>жабылды</span></div></div>
+ <div class="seg">${[['all','Барлығы'],['new','Жаңа'],['progress','Қаралуда'],['done','Жабылды']].map(([k,t])=>`<button class="${f===k?'on':''}" data-act="adminTab" data-v="${k}">${t}</button>`).join('')}</div>
+ ${list.length?list.map(r=>`<div class="card stack" style="gap:8px">
+  <div class="row between"><b>${r.request_type==='meeting'?'📅 Кездесуге өтініш':'💌 Қолдау сұрау'}</b><span class="pill ${r.status}">${STATUS[r.status]}</span></div>
+  ${r.attention?`<div class="note" style="background:var(--rose)">⚠️ Хабарламада маңызды сөздер кездесті — тезірек қарау ұсынылады. Бұл автоматты қорытынды емес.</div>`:''}
+  <div class="small"><b>${esc(r.student_name)}</b> · ${esc(r.student_class)} сынып · ${esc(r.student_school||'')}</div>
+  ${r.category?`<div class="small muted">Санат: ${esc(r.category)}</div>`:''}
+  ${r.preferred_date?`<div class="small muted">Қалаған уақыт: ${fmtDay(r.preferred_date)}, ${esc(r.preferred_time||'')}</div>`:''}
+  <p style="overflow-wrap:anywhere">${esc(r.message)}</p>
+  <div class="small muted">Жіберілді: ${fmtDT(r.created_at)} · Келісім: ✓</div>
+  <div class="row" style="gap:6px">${Object.entries(STATUS).map(([k,t])=>`<button class="btn ${r.status===k?'btn-primary':'btn-line'}" style="flex:1;min-height:38px;padding:0 6px;font-size:13px" data-act="setStatus" data-id="${r.id}" data-v="${k}">${t}</button>`).join('')}</div>
+ </div>`).join(''):`<div class="card empty"><span class="big">📭</span><b>Өтініш жоқ</b><p class="small muted">Оқушылар өтініш жібергенде осында пайда болады.</p></div>`}`}};
+
+/* ============ ACTIONS ============ */
+const ACT={
+ back,closeSheet,
+ sheetGo:el=>{closeSheet();go(el.dataset.to)},
+ authTab:el=>{S.tab.auth=el.dataset.v;rerender()},
+ openPrivacy:(el,ev)=>{ev.preventDefault();sheet(V.privacy.html().replace(topbar('Құпиялылық саясаты'),'')+'<button class="btn btn-line btn-block" style="margin-top:14px" data-act="closeSheet">Жабу</button>')},
+ pickEmo:el=>{const g=el.dataset.grp;
+  if(g==='after'){S.draft={emo:el.dataset.v,lvl:0,note:''};go('mood',{}, {reset:true});return}
+  S.draft.emo=el.dataset.v;rerender()},
+ pickLvl:el=>{S.draft.lvl=+el.dataset.v;rerender()},
+ async quickSave(){if(!S.draft.emo||!S.draft.lvl)return;const e=await Repo.addMood({emotion:S.draft.emo,mood_level:S.draft.lvl,note:''});S.draft={emo:null,lvl:0};toast(e.is_main?'Бүгінгі негізгі бағалау сақталды ✓':'Жазба сақталды ✓');await go('home',{}, {replace:true,keepScroll:true});suggestAfter(e)},
+ moodMore:()=>{S.tab.moodMore=true;rerender()},
+ moodMenu:el=>{const id=el.dataset.id;const e=S.data.moods.find(x=>x.id===id);
+  sheet(`<div class="stack"><h2 style="font-size:18px">${EM[e.emotion].e} ${EM[e.emotion].t} · ${fmtDT(e.date)}</h2>${e.is_main?'<p class="small muted">Бұл — осы күннің негізгі бағалауы.</p>':`<button class="btn btn-soft btn-block" id="mkMain">⭐ Күннің негізгі бағалауы ету</button>`}<button class="btn btn-danger btn-block" id="delM">Жазбаны жою</button><button class="btn btn-line btn-block" data-act="closeSheet">Жабу</button></div>`);
+  const mk=$('#mkMain');if(mk)mk.onclick=async()=>{await Repo.setMain(id);closeSheet();toast('Негізгі бағалау ауыстырылды');go('mood',{}, {replace:true,keepScroll:true})};
+  $('#delM').onclick=()=>confirmSheet('Жазбаны жою керек пе?','Бұл жазбаны қайтару мүмкін болмайды.','Жою',async()=>{await Repo.delMood(id);toast('Жазба жойылды');go('mood',{}, {replace:true,keepScroll:true})})},
+ openEmotion:el=>{const w=WK[el.dataset.k];sheet(`<div class="stack">
+  <div class="row" style="background:${w.c};border-radius:20px;padding:16px;color:var(--on-pastel)"><span style="font-size:48px">${w.e}</span><div><h2 style="font-size:22px">${w.t}</h2><span class="small">${w.s}</span></div></div>
+  <p>${w.what}</p>
+  <div class="stack-sm"><span class="label">Қашан пайда болуы мүмкін</span>${w.when.map(x=>`<div class="row small" style="gap:8px"><span style="color:var(--accent)">●</span>${x}</div>`).join('')}</div>
+  <div class="stack-sm"><span class="label">Сөзбен былай айтуға болады</span><div class="card flat" style="padding:12px 14px;font-style:italic">${w.say}</div></div>
+  <div class="stack-sm"><span class="label">Өзіңді қолда</span><div class="note">💜 ${w.help}</div></div>
+  <button class="btn btn-line btn-block" data-act="closeSheet">Жабу</button></div>`)},
+ quizStart:()=>{S.quiz={i:0,score:0,picked:null};go('quiz',{}, {replace:S.screen==='quiz'})},
+ quizPick:el=>{const q=S.quiz;if(q.picked)return;q.picked=el.dataset.k;if(q.picked===QUIZ[q.i].a)q.score++;rerender()},
+ quizNext:()=>{S.quiz.i++;S.quiz.picked=null;render()},
+ breathStart(){if(S.breath.on)return;S.breath.on=true;S.breath.n=0;$('#bStart').disabled=true;$('#bStop').disabled=false;
+  const c=$('#circle'),p=$('#phase'),cy=$('#cycles'),num=$('#cnum');
+  const count=(from)=>{let s=from;num.textContent=s;const iv=setInterval(()=>{s--;if(s>0)num.textContent=s;else clearInterval(iv)},1000);S.timers.push(iv)};
+  const inhale=()=>{if(!S.breath.on)return;c.classList.add('grow');p.textContent='Баяу дем ал';count(4);S.timers.push(setTimeout(exhale,4000))};
+  const exhale=()=>{if(!S.breath.on)return;c.classList.remove('grow');p.textContent='Баяу дем шығар';count(4);S.timers.push(setTimeout(()=>{S.breath.n++;cy.textContent='Цикл: '+S.breath.n+(S.breath.n>=5?' · Керемет, жалғастыра бер немесе тоқтат':' / 5');inhale()},4000))};
+  inhale()},
+ breathStop(){S.breath.on=false;clearTimers();const c=$('#circle');c.classList.remove('grow');$('#cnum').textContent='●';$('#phase').textContent=S.breath.n?'Жарайсың! '+S.breath.n+' цикл орындадың 🌿':'Дайынсың ба?';$('#bStart').disabled=false;$('#bStop').disabled=true;$('#bStart').textContent='▶ Қайта бастау'},
+ gTick:el=>{const k=+el.dataset.k;S.gticks=(S.gticks||0)===k+1?k:Math.max(S.gticks||0,k+1);rerender()},
+ gNext:()=>{S.ground++;S.gticks=0;render()},
+ gPrev:()=>{S.ground=Math.max(0,S.ground-1);S.gticks=0;render()},
+ rPause:()=>{S.relax.paused=!S.relax.paused;clearTimers();rerender()},
+ rNext:()=>{S.relax.i++;clearTimers();render()},
+ strTab:el=>{S.tab.str=el.dataset.v;rerender()},
+ delJournal:el=>confirmSheet('Жазбаны жою керек пе?','Бұл жазбаны қайтару мүмкін болмайды.','Жою',async()=>{await Repo.delJournal(el.dataset.id);toast('Жазба жойылды');go('strengths',{}, {replace:true,keepScroll:true})}),
+ calNav:el=>{const k=el.dataset.cal;const v=(S.cal[k]||0)+(+el.dataset.d);if(v>0)return;S.cal[k]=v;rerender()},
+ async calDay(el){const k=el.dataset.day,cal=el.dataset.cal;
+  if(cal==='growth'){const es=S.data.m.filter(e=>e.day===k);sheet(`<div class="stack"><h2 style="font-size:18px">${fmtDay(k)}</h2>${es.length?es.map(moodItem).join('').replace(/<button class="iconbtn"[^>]*>⋯<\/button>/g,''):'<div class="empty"><span class="big">🗓️</span><p class="muted small">Бұл күні жазба жоқ.</p></div>'}<button class="btn btn-line btn-block" data-act="closeSheet">Жабу</button></div>`)}
+  else{const js=S.data.j.filter(x=>dayKey(x.created_at)===k);sheet(`<div class="stack"><h2 style="font-size:18px">${fmtDay(k)}</h2>${js.length?js.map(j=>`<div class="item"><span style="font-size:22px">${SC[j.category].e}</span><div class="body"><span class="small muted" style="font-weight:700">${SC[j.category].t}</span><p>${esc(j.content)}</p></div></div>`).join(''):'<div class="empty"><span class="big">🗓️</span><p class="muted small">Бұл күні жазба жоқ.</p></div>'}<button class="btn btn-line btn-block" data-act="closeSheet">Жабу</button></div>`)}},
+ growthTab:el=>{S.tab.growth=el.dataset.v;rerender()},
+ toPsych:()=>go('psych',{}, {reset:true}),
+ avatarSheet(){sheet(`<div class="stack"><h2 style="font-size:18px">Профиль суреті</h2><div class="emo-grid">${AVATARS.map(a=>`<button class="emo" data-act="setAvatar" data-v="${a}"><span class="e">${a}</span></button>`).join('')}</div><label class="btn btn-soft btn-block" for="photoIn" style="cursor:pointer">📷 Сурет жүктеу</label><input type="file" id="photoIn" accept="image/*" hidden>${S.user.photo?'<button class="btn btn-line btn-block" data-act="rmPhoto">Суретті алып тастау</button>':''}</div>`);
+  $('#photoIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const img=new Image();img.onload=async()=>{const c=document.createElement('canvas');const s=200;c.width=c.height=s;const x=c.getContext('2d');const m=Math.min(img.width,img.height);x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,s,s);await Repo.updateMe({photo:c.toDataURL('image/jpeg',.82)});closeSheet();toast('Сурет жаңартылды');go('profile',{}, {replace:true})};img.src=rd.result};rd.readAsDataURL(f)}},
+ async setAvatar(el){await Repo.updateMe({avatar:el.dataset.v,photo:null});closeSheet();go('profile',{}, {replace:true})},
+ async rmPhoto(){await Repo.updateMe({photo:null});closeSheet();go('profile',{}, {replace:true})},
+ editProfile(){const u=S.user;sheet(`<form id="editForm" class="stack" novalidate><h2 style="font-size:18px">Деректерімді өзгерту</h2>
+  <div class="field"><label for="e_name">Аты-жөні</label><input class="input" id="e_name" value="${esc(u.full_name)}"><div class="err"></div></div>
+  <div class="field"><label for="e_class">Сыныбы</label><input class="input" id="e_class" value="${esc(u.class)}"><div class="err"></div></div>
+  <div class="field"><label for="e_school">Мектебі</label><input class="input" id="e_school" value="${esc(u.school)}"><div class="err"></div></div>
+  <button class="btn btn-primary btn-block" type="submit">Сақтау</button><button class="btn btn-line btn-block" type="button" data-act="closeSheet">Бас тарту</button></form>`)},
+ changePw(){sheet(`<form id="pwForm" class="stack" novalidate><h2 style="font-size:18px">Құпиясөзді өзгерту</h2>
+  <div class="field"><label for="c_old">Қазіргі құпиясөз</label><input class="input" id="c_old" type="password" autocomplete="current-password"><div class="err"></div></div>
+  <div class="field"><label for="c_new">Жаңа құпиясөз</label><input class="input" id="c_new" type="password" autocomplete="new-password" placeholder="Кемінде 8 таңба, әріп пен сан"><div class="err"></div></div>
+  <button class="btn btn-primary btn-block" type="submit">Өзгерту</button><button class="btn btn-line btn-block" type="button" data-act="closeSheet">Бас тарту</button></form>`)},
+ toggleSet:el=>{const k=el.dataset.k;S.settings[k]=!S.settings[k];saveSettings();applySettings();rerender()},
+ deleteAccount:()=>confirmSheet('Аккаунтты жою керек пе?','Профиліңіз, барлық көңіл күй жазбалары, күнделік және өтініштер осы құрылғыдан толық өшіріледі. Бұл әрекетті қайтару мүмкін емес.','Иә, барлығын жою',async()=>{await Repo.deleteAccount();await doLogout();toast('Аккаунт жойылды')}),
+ logout:()=>confirmSheet('Аккаунттан шығу','Қайта кіру үшін логин мен құпиясөз қажет болады.','Шығу',doLogout,false),
+ async demo(){let [u]=await DB.by('users','email','demo@sezim.kz');if(!u)u=await seedDemo();await startSession(u);toast('Демо-аккаунт: барлық деректер — үлгі')},
+ async motLike(){const qi=S.data.qi;const cur=S.data.ms[qi]||{};S.data.ms[qi]=await Repo.motSet(qi,{liked:!cur.liked});if(!cur.liked)toast('Ұнағанына қуаныштымыз ❤️');rerender()},
+ async motFav(){const qi=S.data.qi;const cur=S.data.ms[qi]||{};S.data.ms[qi]=await Repo.motSet(qi,{favorite:!cur.favorite});toast(cur.favorite?'Таңдаулылардан алынды':'Таңдаулыларға сақталды ⭐');rerender()},
+ async motEffect(el){const qi=S.data.qi;S.data.ms[qi]=await Repo.motSet(qi,{effect:el.dataset.v});toast('Рақмет! Бағаң сақталды');rerender()},
+ async motNext(){S.data.qi=await Repo.nextQuote(S.data.qi);rerender();const q=$('#motQ');if(q)q.classList.add('enter')},
+ motTab:el=>{S.tab.mot=el.dataset.v;rerender()},
+ async unfav(el){await Repo.motSet(+el.dataset.q,{favorite:false});toast('Таңдаулылардан алынды');go('motivation',{}, {replace:true,keepScroll:true})},
+ promiseSheet(){const pr=S.data.pr;sheet(`<form id="promForm" class="stack" novalidate><h2 style="font-size:18px">🤝 Бүгін өзіме беретін уәдем</h2><p class="small muted">Өзіңе шағын әрі орындалатын уәде бер. Оны тек сен көресің.</p>
+  <div class="field"><label for="pr_text" class="small">Менің уәдем</label><textarea class="input" id="pr_text" maxlength="200" placeholder="Мысалы: Бүгін сабақта бір рет қол көтеремін">${esc(pr&&pr.content||'')}</textarea><div class="err"></div></div>
+  <div class="row" style="gap:6px;flex-wrap:wrap">${PROMISE_EX.map(x=>`<button type="button" class="chip eff" data-act="promEx" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+  <button class="btn btn-primary btn-block" type="submit">Уәдені сақтау</button><button class="btn btn-line btn-block" type="button" data-act="closeSheet">Бас тарту</button></form>`)},
+ promEx:el=>{$('#pr_text').value=el.dataset.v},
+ async promiseDone(el){const p=await Repo.togglePromise(el.dataset.id);if(p.done)toast('Жарайсың! Уәдеңді орындадың 🏅');go(S.screen,{}, {replace:true,keepScroll:true})},
+ delPromise:el=>confirmSheet('Уәдені жою керек пе?','Бұл жазбаны қайтару мүмкін болмайды.','Жою',async()=>{await Repo.delPromise(el.dataset.id);toast('Уәде жойылды');go('motivation',{}, {replace:true,keepScroll:true})}),
+ adminTab:el=>{S.tab.admin=el.dataset.v;rerender()},
+ async setStatus(el){await Repo.setStatus(el.dataset.id,el.dataset.v);toast('Мәртебе: '+STATUS[el.dataset.v]);go('admin',{}, {replace:true,keepScroll:true})},
+ adminLogout:()=>{S.admin=false;go(S.user?'profile':'welcome',{}, {reset:true})}
+};
+function suggestAfter(e){
+ if(['sad','down','angry','anxious'].includes(e.emotion)||e.mood_level<=2){
+  sheet(`<div class="stack" style="text-align:center"><span style="font-size:44px">${EM[e.emotion].e}</span><h2 style="font-size:19px">Белгілегенің үшін рақмет</h2><p class="muted">Кейде ${EM[e.emotion].t.toLowerCase()} болу — қалыпты. Қысқа жаттығу жеңілдетуі мүмкін.</p>
+  <button class="btn btn-primary btn-block" data-act="sheetGo" data-to="${e.emotion==='anxious'?'ground':'breath'}">${e.emotion==='anxious'?'🖐️ 5–4–3–2–1 жаттығуы':'🫧 Тыныс алу жаттығуы'}</button>
+  <button class="btn btn-soft btn-block" data-act="sheetGo" data-to="psychSupport">💬 Психологтан қолдау сұрау</button>
+  <button class="btn btn-line btn-block" data-act="closeSheet">Қазір емес</button></div>`)}
+}
+
+/* ============ FORMS ============ */
+function fErr(id,msg){const el=$('#'+id);if(!el)return;const f=el.closest('.field');if(f){f.classList.toggle('has-err',!!msg);f.querySelector('.err').textContent=msg||''}else el.textContent=msg||''}
+const pwOk=p=>p.length>=8&&/[A-Za-zА-Яа-яӘәҒғҚқҢңӨөҰұҮүҺһІі]/.test(p)&&/\d/.test(p);
+const FORMS={
+ async regForm(){
+  const v=id=>$('#'+id).value.trim();let ok=true;const set=(id,m)=>{fErr(id,m);if(m)ok=false};
+  set('r_name',v('r_name').length<3?'Аты-жөніңді толық жаз':'');
+  set('r_class',!v('r_class')?'Сыныбыңды таңда':'');
+  set('r_school',v('r_school').length<2?'Мектебіңнің атауын жаз':'');
+  const em=v('r_email');set('r_email',!(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)||/^[a-zA-Z0-9_.]{4,30}$/.test(em))?'Дұрыс пошта немесе логин енгіз (кемінде 4 латын әрпі/сан)':'');
+  const pw=$('#r_pw').value;set('r_pw',!pwOk(pw)?'Кемінде 8 таңба, оның ішінде әріп пен сан болсын':'');
+  set('r_pw2',$('#r_pw2').value!==pw?'Құпиясөздер сәйкес емес':'');
+  const c=$('#r_c1').checked&&$('#r_c2').checked;$('#r_cerr').textContent=c?'':'Тіркелу үшін екі келісімді де белгіле';if(!c)ok=false;
+  if(!ok)return;
+  try{const u=await Repo.register({full_name:v('r_name'),class:v('r_class')+' «'+v('r_letter')+'»',school:v('r_school'),email:em,password:pw});await startSession(u);toast('Қош келдің, '+firstName(u.full_name)+'! 🎉')}
+  catch(e){fErr('r_email',e.message)}
+ },
+ async loginForm(){
+  const em=$('#l_email').value.trim(),pw=$('#l_pw').value;fErr('l_email',em?'':'Логинді енгіз');fErr('l_pw',pw?'':'Құпиясөзді енгіз');if(!em||!pw)return;
+  const lk=S.lock||{n:0,until:0};if(Date.now()<lk.until){$('#l_err').textContent='Тым көп әрекет. '+Math.ceil((lk.until-Date.now())/1000)+' секундтан кейін қайталап көр.';return}
+  try{const u=await Repo.login(em,pw);S.lock={n:0,until:0};await startSession(u)}
+  catch(e){lk.n++;if(lk.n>=5){lk.until=Date.now()+30000;lk.n=0}S.lock=lk;$('#l_err').textContent=e.message}
+ },
+ async moodForm(){
+  if(!S.draft.emo||!S.draft.lvl){$('#m_err').textContent='Эмоция мен деңгейді таңда';return}
+  const note=$('#m_note').value;const e=await Repo.addMood({emotion:S.draft.emo,mood_level:S.draft.lvl,note});S.draft={emo:null,lvl:0,note:''};
+  toast(e.is_main?'Бүгінгі негізгі бағалау сақталды ✓':'Жазба сақталды ✓');await go('mood',{}, {replace:true});
+  if(hasRisk(note))safetySheet();else suggestAfter(e);
+ },
+ async strForm(){const t=$('#s_text').value.trim();if(t.length<2){$('#s_err').textContent='Бірнеше сөз жаз';return}
+  await Repo.addJournal(S.tab.str||'qualities',t);toast('Күнделікке сақталды ⭐');await go('strengths',{}, {replace:true,keepScroll:true});if(hasRisk(t))safetySheet()},
+ async meetForm(){
+  const v=id=>$('#'+id).value.trim();let ok=true;const set=(id,m)=>{fErr(id,m);if(m)ok=false};
+  set('p_name',v('p_name').length<3?'Аты-жөніңді жаз':'');set('p_class',!v('p_class')?'Сыныбыңды жаз':'');
+  set('p_date',!v('p_date')?'Күнді таңда':v('p_date')<dayKey()?'Өткен күнді таңдауға болмайды':'');set('p_time',!v('p_time')?'Уақытты таңда':'');
+  set('p_msg',v('p_msg').length<3?'Қысқаша хабарлама жаз':'');
+  const c=$('#p_ok').checked;$('#p_okerr').textContent=c?'':'Жіберу үшін келісім қажет';if(!c)ok=false;if(!ok)return;
+  const r=await Repo.addRequest({request_type:'meeting',student_name:v('p_name'),student_class:v('p_class'),preferred_date:v('p_date'),preferred_time:v('p_time'),message:v('p_msg')});
+  go('psychDone',{risk:r.attention},{replace:true});
+ },
+ async supForm(){
+  const cat=document.querySelector('input[name=cat]:checked');let ok=true;$('#sp_caterr').textContent=cat?'':'Санатты таңда';if(!cat)ok=false;
+  const m=$('#sp_msg').value.trim();fErr('sp_msg',m.length<3?'Қысқаша хабарлама жаз':'');if(m.length<3)ok=false;
+  const c=$('#sp_ok').checked;$('#sp_okerr').textContent=c?'':'Жіберу үшін келісім қажет';if(!c)ok=false;if(!ok)return;
+  const r=await Repo.addRequest({request_type:'support',category:cat.value,message:m});go('psychDone',{risk:r.attention},{replace:true});
+ },
+ async promForm(){const t=$('#pr_text').value.trim();if(t.length<3){fErr('pr_text','Уәдеңді бірнеше сөзбен жаз');return}
+  await Repo.savePromise(t);closeSheet();toast('Уәдең сақталды 🤝');await go(S.screen,{}, {replace:true,keepScroll:true});if(hasRisk(t))safetySheet()},
+ async editForm(){const v=id=>$('#'+id).value.trim();let ok=true;const set=(id,m)=>{fErr(id,m);if(m)ok=false};
+  set('e_name',v('e_name').length<3?'Аты-жөніңді жаз':'');set('e_class',!v('e_class')?'Сыныбыңды жаз':'');set('e_school',!v('e_school')?'Мектебіңді жаз':'');if(!ok)return;
+  await Repo.updateMe({full_name:v('e_name'),class:v('e_class'),school:v('e_school')});closeSheet();toast('Деректер жаңартылды');go('profile',{}, {replace:true})},
+ async pwForm(){const o=$('#c_old').value,n=$('#c_new').value;const u=S.user;
+  if(!u.pw_hash){fErr('c_old','Демо-аккаунттың құпиясөзі жоқ');return}
+  const {hash}=await hashPw(o,u.pw_salt);if(hash!==u.pw_hash){fErr('c_old','Қазіргі құпиясөз қате');return}fErr('c_old','');
+  if(!pwOk(n)){fErr('c_new','Кемінде 8 таңба, әріп пен сан болсын');return}
+  const h=await hashPw(n);await Repo.updateMe({pw_hash:h.hash,pw_salt:h.salt});closeSheet();toast('Құпиясөз өзгертілді 🔑')},
+ async pinForm(){const p=$('#a_pin').value;
+  if(!S.adminPin){if(!/^\d{6,12}$/.test(p)){fErr('a_pin','Кемінде 6 сан енгізіңіз');return}if($('#a_pin2').value!==p){fErr('a_pin2','PIN сәйкес емес');return}
+   const h=await hashPw(p);S.adminPin=h;await DB.put('meta',{id:'adminPin',...h});S.admin=true;toast('PIN орнатылды');go('admin',{}, {replace:true});return}
+  const {hash}=await hashPw(p,S.adminPin.salt);if(hash!==S.adminPin.hash){fErr('a_pin','PIN қате');return}S.admin=true;go('admin',{}, {replace:true})}
+};
+
+/* ============ SESSION / SETTINGS / SEED ============ */
+async function startSession(u){S.user=u;await DB.put('meta',{id:'session',user_id:u.id});S.draft={emo:null,lvl:0};S.tab={};S.cal={};go('home',{}, {reset:true})}
+async function doLogout(){S.user=null;S.admin=false;await DB.del('meta','session');S.draft={emo:null,lvl:0};go('welcome',{}, {reset:true})}
+function saveSettings(){try{localStorage.setItem('sezim_settings',JSON.stringify(S.settings))}catch(e){}}
+function applySettings(){document.body.classList.toggle('big-text',!!S.settings.bigText);document.body.classList.toggle('calm-motion',!!S.settings.calmMotion)}
+async function seedExercises(){if(!(await DB.all('exercises')).length)for(const e of EXERCISES)await DB.put('exercises',{id:e.id,title:e.title,description:e.description,category:e.category,duration:e.duration})}
+async function seedDemo(){
+ const u={id:uid(),full_name:'Әлия Серікқызы',class:'7 «А»',school:'№148 мектеп-гимназия',email:'demo@sezim.kz',created_at:new Date(Date.now()-25*864e5).toISOString(),avatar:'🦊',demo:true,privacy_accepted_at:nowISO(),guardian_consent_at:nowISO()};
+ await DB.put('users',u);
+ const notes={great:['Бақылау жұмысынан 5 алдым!','Досыммен паркке бардық','Жарыста жеңдік'],good:['Сабақ қызық өтті','Анаммен бірге тамақ жасадық',''],ok:['Әдеттегі күн',''],down:['Үй тапсырмасы көп болды','Шаршадым'],sad:['Досыммен ренжісіп қалдық'],angry:['Інім дәптерімді жыртып қойды'],anxious:['Ертең олимпиада, уайымдап жүрмін','Тақтаға шығу қорқынышты']};
+ const lv={great:5,good:4,ok:3,down:2,sad:2,angry:2,anxious:2};
+ const seq=['good','ok','great','good','anxious','ok','good','down','good','great','ok','good','sad','ok','good','good','anxious','good','great','ok','good','angry','good','great'];
+ for(let i=0;i<seq.length;i++){const back=seq.length-i;if(i%7===5)continue;const d=new Date(Date.now()-back*864e5);d.setHours(15+(i%4),10+i,0,0);const k=seq[i];const ns=notes[k];
+  await DB.put('moodEntries',{id:uid(),user_id:u.id,emotion:k,mood_level:Math.max(1,Math.min(5,lv[k]+(i%3===0&&lv[k]<5?1:0))),note:ns[i%ns.length],date:d.toISOString(),day:dayKey(d),is_main:true});
+  if(i%6===2){const d2=new Date(d);d2.setHours(20);await DB.put('moodEntries',{id:uid(),user_id:u.id,emotion:'good',mood_level:4,note:'Кешке қарай жақсырақ болды',date:d2.toISOString(),day:dayKey(d2),is_main:false})}}
+ const J=[['qualities','Мен мейірімдімін және достарымды тыңдай білемін',20],['achievements','Математикадан тоқсандық бағам 5 болды',14],['proud','Кішкентай інімге сабақ оқуға көмектестім',9],['moment','Әжеммен телефонмен ұзақ сөйлестім',3],['goal','Ағылшын тілінен күніне 10 жаңа сөз үйрену',2],['moment','Мұғалім жобамды мақтады',1]];
+ for(const [c,t,b] of J)await DB.put('strengthJournal',{id:uid(),user_id:u.id,category:c,content:t,created_at:new Date(Date.now()-b*864e5).toISOString()});
+ await DB.put('psychologistRequests',{id:uid(),user_id:u.id,request_type:'support',category:'Мектептегі қиындықтар',message:'Олимпиада алдында қатты уайымдаймын, қалай дайындалсам болады?',preferred_date:null,preferred_time:null,status:'progress',created_at:new Date(Date.now()-6*864e5).toISOString(),student_name:u.full_name,student_class:u.class,student_school:u.school,consent_share:true,attention:false});
+ await DB.put('motivation',{id:u.id+':0',user_id:u.id,quote_id:0,liked:true,favorite:true,effect:'up',updated_at:new Date(Date.now()-3*864e5).toISOString()});
+ await DB.put('motivation',{id:u.id+':11',user_id:u.id,quote_id:11,liked:false,favorite:true,effect:'bit',updated_at:new Date(Date.now()-1*864e5).toISOString()});
+ await DB.put('promises',{id:uid(),user_id:u.id,content:'Ағылшын тілінен 10 жаңа сөз жаттаймын',day:dayKey(Date.now()-864e5),created_at:new Date(Date.now()-864e5).toISOString(),done:true});
+ await DB.put('promises',{id:uid(),user_id:u.id,content:'Олимпиада алдында досыма уайымымды айтамын',day:dayKey(Date.now()-3*864e5),created_at:new Date(Date.now()-3*864e5).toISOString(),done:false});
+ return u;
+}
+
+/* ============ EVENTS ============ */
+document.addEventListener('click',ev=>{
+ const t=ev.target.closest('[data-tab],[data-go],[data-act]');if(!t||t.disabled)return;
+ if(t.dataset.tab){go(t.dataset.tab,{}, {reset:true});return}
+ if(t.dataset.go){ev.preventDefault();go(t.dataset.go);return}
+ const a=ACT[t.dataset.act];if(a){Promise.resolve(a(t,ev)).catch(e=>toast(e.message))}
+});
+document.addEventListener('submit',ev=>{ev.preventDefault();const f=FORMS[ev.target.id];if(f)Promise.resolve(f(ev.target)).catch(e=>toast(e.message))});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#overlay').classList.contains('show'))closeSheet()});
+
+/* ============ BOOT ============ */
+(async function boot(){
+ try{S.settings=JSON.parse(localStorage.getItem('sezim_settings')||'{}')}catch(e){S.settings={}}
+ applySettings();
+ await DB.open();
+ try{await seedExercises();const pin=await DB.get('meta','adminPin');if(pin)S.adminPin={hash:pin.hash,salt:pin.salt};
+  const s=await DB.get('meta','session');if(s){const u=await DB.get('users',s.user_id);if(u){S.user=u;return go('home',{}, {reset:true})}}}
+ catch(e){}
+ go('welcome',{}, {reset:true});
+})();
+</script>
+
+</body></html>
